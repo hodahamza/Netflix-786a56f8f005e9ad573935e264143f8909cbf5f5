@@ -1,0 +1,34 @@
+<!-- زر الإغلاق -->
+<a  class="close-btn" (click)="onClose($event)">&times;</a>
+
+<div class="container">
+  <div class="status-text">Profile Lock is currently on.</div>
+  @if (errorMsg()!=='') {
+    
+    <h1 class='errMSG'>{{errorMsg()}}</h1>
+  }@else {
+    
+    <h1>Enter your PIN to access this profile.</h1>
+  }
+  
+  <div class="pin-wrapper">
+    @for (digit of pin; track $index) {
+      <input
+        #pinInput
+        type="password"
+        class="pin-box"
+        maxlength="1"
+        [value]="pin[$index]"
+        (input)="onInput($index, $event)"
+        (keydown)="onKeyDown($index, $event)"
+      />
+    }
+  </div>
+  
+  <!-- رسالة الخطأ تظهر فقط عند محاولة كتابة غير رقم -->
+  @if (showError) {
+    <span class="error-message">Your PIN must be 4 numbers.</span>
+  }
+  <br>
+  <a  class="forgot-pin text-decoration-none " (click)="onForgotPin($event)">Forgot PIN?</a>
+</div>

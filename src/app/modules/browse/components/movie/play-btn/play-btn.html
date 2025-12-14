@@ -1,0 +1,15 @@
+
+<button [class]="btnClass()" class="mybtn" (click)="onclick($event)">
+ @if(btnClass()==='large'){
+  <i class="fa-solid fa-play"></i>
+         <span class="fs-5">Play</span>
+ }
+  @else if(btnClass()==='small'){
+    <i class="fa-solid fa-play  "></i>
+    <!-- <div class="play-btn d-flex justify-content-center align-items-center ">
+    </div> -->
+  }
+         
+</button>
+
+      

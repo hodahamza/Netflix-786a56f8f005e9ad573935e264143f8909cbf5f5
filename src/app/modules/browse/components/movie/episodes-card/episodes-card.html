@@ -1,0 +1,21 @@
+<div class="episode-card">
+        <div class="left-section">
+            <div class="episode-number">{{episode()?.EpisodeNumber}}</div>
+            <div class="episode-thumbnail d-flex justify-content-center align-items-center">
+                <img src="https://images.unsplash.com/photo-1511895426328-dc8714191300?w=400&h=250&fit=crop" alt="Episode Thumbnail">
+                    <!-- <app-play-btn class="fromParent" [btnClass]="'small'" (playBtnClicked)="onPlayBtnClicked(episode())" ></app-play-btn> -->
+                    <button class="ep-Btn btn "(click)="onPlayBtnClicked(episode())">
+                           <i class="fa-solid fa-play  "></i>
+                    </button>
+            </div>
+        </div>
+        <div class="episode-info">
+            <div class="episode-header">
+                <h2 class="episode-title">{{episode()?.Title}}</h2>
+                <span class="episode-duration">50m</span>
+            </div>
+            <p class="episode-description">
+                From school drop-offs to forgotten lunches, newly widowed Youssef faces a series of firsts as a single dad. Luckily, he finds Amina's catalog of videos.
+            </p>
+        </div>
+    </div>

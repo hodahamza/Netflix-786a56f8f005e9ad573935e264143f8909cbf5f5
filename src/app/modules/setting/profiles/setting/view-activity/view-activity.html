@@ -1,0 +1,45 @@
+<app-navbar></app-navbar>
+
+<div class="wrapper ">
+  <main>
+  <!-- Top Section with Title and User Icon -->
+  <div class="page-header">
+    <div>
+      <h1>Activity for {{ ProfileName() }}</h1>
+      <div class="tabs">
+        <span class="tab-active">Watching</span>
+        <span style="color: #ccc">|</span>
+        <a class="tab-link">Rating</a>
+      </div>
+    </div>
+    <div class="top-avatar-box">
+     <img class="w-100 " src="assets/profileImages/netflix2.jpg" alt="" srcset="">
+    </div>
+  </div>
+
+  <!-- The List (Combined from both screenshots) -->
+  <ul class="activity-list">
+    @for (item of profileViewActivity(); track item.ContentId) {
+    <li class="activity-item">
+      <span class="item-date">{{ item.CreatedDate | date : 'd/M/yyyy' }}</span>
+      <a href="#" class="item-title">{{ item.Title }}</a>
+      <i class="fa-solid fa-ban item-icon"></i>
+    </li>
+    }@empty {
+    <h6 class="text-center display-5 text-black my-5">No Activitites Found Yet</h6>
+    }
+  </ul>
+
+  <!-- Footer Buttons -->
+  <div class="list-footer">
+    <div class="left-buttons">
+      <button class="btn btn-blue">Show More</button>
+      <button class="btn btn-gray">Back to Your Account</button>
+    </div>
+    <div class="right-links">
+      <a href="#" class="action-link">Hide all</a>
+      <a href="#" class="action-link">Download all</a>
+    </div>
+  </div>
+</main>
+</div>

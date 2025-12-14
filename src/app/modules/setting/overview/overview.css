@@ -1,0 +1,168 @@
+ .page-title {
+            font-size: 32px;
+            margin-bottom: 5px;
+            font-weight: 700;
+        }
+
+        .sub-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--text-light);
+            font-size: 13px;
+            margin-bottom: 20px;
+            font-weight: 500;
+            text-transform: uppercase;
+        }
+
+        /* Membership Card */
+        .membership-card {
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            margin-bottom: 30px;
+            overflow: hidden;
+        }
+
+        .card-body {
+            padding: 20px;
+            background: #f4f4f4; /* رمادي خفيف جداً داخل الكارت */
+            background: linear-gradient(to bottom, #fff 0%, #f9f9f9 100%);
+        }
+
+        .member-badge {
+            display: inline-block;
+            background: linear-gradient(90deg, #1d4ed8, #e50914); /* تدرج أزرق لأحمر تقريبي */
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px 20px 20px 0; /* شكل الورقة */
+            font-size: 12px;
+            font-weight: bold;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+        }
+
+        .plan-details h3 {
+            font-size: 16px;
+            margin-bottom: 5px;
+        }
+
+        .plan-details p {
+            color: var(--text-light);
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+
+        .payment-info {
+            display: flex;
+            align-items: center;
+            font-size: 14px;
+            font-weight: 500;
+        }
+        
+        .payment-info i {
+            color: #0099cc; /* لون شعار موبايلي التقريبي */
+            margin-right: 8px;
+            font-size: 18px;
+        }
+
+        .card-footer {
+            padding: 15px 20px;
+            background: #fff;
+            border-top: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .card-footer a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        /* Quick Links Section */
+        .quick-links-header {
+            color: var(--text-light);
+            font-size: 14px;
+            margin-bottom: 10px;
+            margin-top: 30px;
+        }
+
+        .links-list {
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            background: #fff;
+        }
+
+        .link-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+            border-bottom: 1px solid var(--border-color);
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .link-row:last-child {
+            border-bottom: none;
+        }
+
+        .link-row:hover {
+            background-color: #f9f9f9;
+        }
+
+        .link-left {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-size: 15px;
+            font-weight: 500;
+        }
+
+        .link-left i.icon {
+            color: var(--text-light);
+            width: 20px;
+            text-align: center;
+            font-size: 18px;
+        }
+
+        .link-right {
+            color: var(--text-light);
+        }
+
+        /* Manage Profiles */
+        .profiles-section {
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            background: #fff;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 20px;
+            cursor: pointer;
+        }
+
+        .profiles-icons {
+            display: flex;
+            gap: 5px;
+        }
+
+        .profile-circle {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            border: 2px solid #fff; /* فصل الدوائر */
+            box-shadow: 0 0 2px rgba(0,0,0,0.2);
+        }
+
+        /* ألوان البروفايلات */
+        .p-blue { background-color: #0071eb; }
+        .p-yellow { background-color: #f5c518; }
+        .p-red { background-color: #e50914; }
+        .p-dark { background-color: #333; }
+        .p-green { background-color: #46d369; }
+
+        

@@ -1,0 +1,19 @@
+  @if (showModal()) {
+  <app-media-modal (closeModal)="onCloseModal()"></app-media-modal>
+}
+
+  <section class="content">
+    @for (media of searchedResult(); track media.Id) {
+      <app-media-card
+         class="mycard"
+         [media]="media"
+         >
+      </app-media-card>
+    }
+    
+    @empty {
+      <div class="no-results text-center">
+        <p>No media found for the selected language.</p>
+      </div>
+    }
+  </section>

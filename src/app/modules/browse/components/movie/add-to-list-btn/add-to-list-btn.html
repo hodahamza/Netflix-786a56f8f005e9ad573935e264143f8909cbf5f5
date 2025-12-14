@@ -1,0 +1,9 @@
+<button class="info-button">
+    @if (isAddedToWishList()===false||isAddedToWishList()===undefined) {
+        <i class="fa-solid fa-plus text-white bg-transparent" (click)="onAddToListClicked($event)"></i>
+        <span class="tooltip-text text-capitalize">Add To my List</span>
+    }@else if(isAddedToWishList()===true) {
+        <i class="fa-solid fa-check text-white bg-transparent" (click)="onRemoveFromListClicked($event)"></i>
+        <span class="tooltip-text">Remove from List</span>
+    }
+</button>

@@ -1,0 +1,189 @@
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+
+/* تنسيق الهيدر (الشريط العلوي) */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 3%;
+  height: 70px;
+  border-bottom: 1px solid #e6e6e6;
+}
+
+.logo {
+  color: #e50914;
+  /* أحمر نتفليكس */
+  font-size: 30px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+.sign-out {
+  color: #333;
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 16px;
+}
+
+.sign-out:hover {
+  text-decoration: underline;
+}
+
+/* تنسيق المحتوى الرئيسي */
+main {
+  padding: 20px 3%;
+  max-width: 1024px;
+  margin: 0 auto;
+}
+
+/* زر العودة */
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  color: #333;
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 16px;
+  margin-bottom: 30px;
+}
+
+.back-link i {
+  margin-right: 10px;
+  font-size: 18px;
+}
+
+.back-link:hover {
+  text-decoration: underline;
+}
+
+/* الحاوية المركزية للمحتوى */
+.content-container {
+  max-width: 600px;
+  margin: 0 auto;
+  text-align: center;
+  padding-top: 20px;
+}
+
+/* أيقونة الدرع المخصصة */
+.icon-wrapper {
+  position: relative;
+  display: inline-block;
+  margin-bottom: 20px;
+}
+
+.shield-icon {
+  font-size: 48px;
+  /* تدرج لوني يشبه الصورة */
+  background: linear-gradient(135deg, #b82d92 0%, #e01f26 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.2));
+}
+
+/* إضافة قفل صغير فوق الدرع */
+.lock-overlay {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: white;
+  font-size: 18px;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+h1 {
+  font-size: 32px;
+  font-weight: 700;
+  margin-bottom: 10px;
+  color: #000;
+}
+
+.subtitle {
+  font-size: 16px;
+  color: #333;
+  margin-bottom: 30px;
+}
+
+/* بطاقة الدفع */
+.payment-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  padding: 18px 20px;
+  background-color: #fff;
+  margin-bottom: 30px;
+  text-align: left;
+  /* لإعادة محاذاة النص داخل البطاقة لليسار */
+}
+
+.card-details {
+  font-size: 16px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.dots {
+  font-size: 20px;
+  line-height: 0.5;
+  position: relative;
+  top: 3px;
+  margin: 0 2px;
+}
+
+.update-btn {
+  background-color: transparent;
+  border: 1px solid #ccc;
+  border-radius: 2px;
+  padding: 8px 18px;
+  font-size: 16px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s;
+  color: #333;
+}
+
+.update-btn:hover {
+  background-color: #f0f0f0;
+}
+
+/* رابط تغيير طريقة الدفع في الأسفل */
+.change-method-link {
+  color: #0073e6;
+  /* لون الروابط الشائع أو أزرق غامق */
+  color: #333;
+  /* حسب الصورة يبدو أسود/غامق */
+  font-weight: 600;
+  text-decoration: none;
+  font-size: 15px;
+}
+
+.change-method-link:hover {
+  text-decoration: underline;
+}
+
+/* استجابة للهاتف */
+@media (max-width: 600px) {
+  h1 {
+    font-size: 24px;
+  }
+
+  .payment-card {
+    padding: 15px;
+  }
+
+  .card-details {
+    font-size: 14px;
+  }
+}

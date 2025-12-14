@@ -1,0 +1,527 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.container {
+  min-height: 100vh;
+  background-color: #f3f3f3;
+  font-family: 'Helvetica Neue', Arial, sans-serif;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 50px;
+  background-color: white;
+  border-bottom: 1px solid #e6e6e6;
+}
+
+.logo {
+  color: #e50914;
+  font-size: 32px;
+  font-weight: 900;
+  letter-spacing: 2px;
+}
+
+.user-icon {
+  width: 40px;
+  height: 40px;
+  background-color: #16C172;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 20px;
+}
+
+.content {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 40px 20px;
+}
+
+.back-button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 10px;
+  margin-bottom: 30px;
+  color: #333;
+  transition: transform 0.2s;
+}
+
+.back-button:hover {
+  transform: translateX(-3px);
+}
+
+.main-content {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.title-section {
+  margin-bottom: 40px;
+}
+
+.title {
+  font-size: 40px;
+  font-weight: 500;
+  color: #333;
+  margin-bottom: 15px;
+}
+
+.profile-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.profile-text {
+  font-size: 18px;
+  color: #737373;
+}
+
+.profile-avatar {
+  width: 32px;
+  height: 32px;
+  background-color: #16C172;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+}
+
+.lock-status-card {
+  background-color: white;
+  border: 1px solid #e0e0e0;
+  border-radius: 6px;
+  padding: 25px 30px;
+  margin-bottom: 30px;
+}
+
+.lock-status {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.lock-icon {
+  color: #333;
+  flex-shrink: 0;
+}
+
+.lock-text {
+  flex: 1;
+}
+
+.lock-title {
+  font-size: 18px;
+  font-weight: 500;
+  color: #333;
+  margin-bottom: 4px;
+}
+
+.lock-state {
+  font-size: 14px;
+  color: #737373;
+}
+
+.divider {
+  height: 1px;
+  background-color: #e0e0e0;
+  margin: 30px 0;
+}
+
+.buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  margin-bottom: 30px;
+}
+
+.edit-button, .delete-button {
+  padding: 16px;
+  font-size: 16px;
+  font-weight: 500;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.2s;
+  text-align: center;
+}
+
+.edit-button {
+  background-color: #e6e6e6;
+  color: #333;
+}
+
+.edit-button:hover {
+  background-color: #d9d9d9;
+}
+
+.delete-button {
+  background-color: white;
+  color: #e50914;
+  border: 1px solid #e0e0e0;
+}
+
+.delete-button:hover {
+  background-color: #fff5f5;
+}
+
+.note {
+  font-size: 14px;
+  color: #737373;
+  line-height: 1.6;
+}
+
+.note strong {
+  color: #333;
+}
+
+/* ====== MODAL STYLES ====== */
+
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 1055;
+  width: 100%;
+  height: 100%;
+  overflow-x: hidden;
+  overflow-y: auto;
+  outline: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+}
+
+.modal.fade {
+  transition: opacity 0.15s linear;
+}
+
+.modal.fade:not(.show) {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.modal.show {
+  display: block !important;
+  opacity: 1;
+}
+
+.modal-dialog {
+  position: relative;
+  width: auto;
+  margin: 1.75rem auto;
+  pointer-events: none;
+  max-width: 500px;
+}
+
+.modal-dialog-centered {
+  display: flex;
+  align-items: center;
+  min-height: calc(100% - 3.5rem);
+}
+
+.modal-lg {
+  max-width: 800px;
+}
+
+.modal-sm {
+  max-width: 400px;
+}
+
+.modal-content {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  pointer-events: auto;
+  background-color: #fff;
+  background-clip: padding-box;
+  border: 1px solid rgba(0, 0, 0, 0.2);
+  border-radius: 1rem;
+  outline: 0;
+  box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);
+  padding: 1rem;
+}
+
+.modal-header {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 1rem 0;
+  border-bottom: none;
+}
+
+.modal-body {
+  position: relative;
+  flex: 1 1 auto;
+  padding: 1.5rem;
+}
+
+/* ====== CLOSE BUTTON - الحل الأساسي ====== */
+
+.btn-close {
+  box-sizing: content-box;
+  width: 1em;
+  height: 1em;
+  padding: 0.5rem;
+  color: #000;
+  background: transparent url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%23000'%3e%3cpath d='M.293.293a1 1 0 0 1 1.414 0L8 6.586 14.293.293a1 1 0 1 1 1.414 1.414L9.414 8l6.293 6.293a1 1 0 0 1-1.414 1.414L8 9.414l-6.293 6.293a1 1 0 0 1-1.414-1.414L6.586 8 .293 1.707a1 1 0 0 1 0-1.414z'/%3e%3c/svg%3e") center/1em auto no-repeat;
+  border: 0;
+  border-radius: 0.375rem;
+  opacity: 0.5;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-close:hover {
+  opacity: 1;
+  background-color: #f3f4f6;
+}
+
+.btn-close:focus {
+  outline: 0;
+  box-shadow: 0 0 0 0.25rem rgba(0, 0, 0, 0.1);
+  opacity: 1;
+}
+
+.modal-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 1050;
+  width: 100vw;
+  height: 100vh;
+  background-color: #000;
+}
+
+.modal-backdrop.fade {
+  opacity: 0;
+  transition: opacity 0.15s linear;
+}
+
+.modal-backdrop.show {
+  opacity: 0.5;
+}
+
+/* ====== VERIFICATION CARD STYLES ====== */
+
+.verification-card {
+  border: 2px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 16px;
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  background-color: #fff;
+}
+
+.verification-card:hover {
+  border-color: #9ca3af;
+}
+
+.verification-card.selected {
+  border-color: #000;
+  background-color: #f9fafb;
+}
+
+.icon-wrapper {
+  background-color: #f3f4f6;
+  padding: 0.75rem;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 48px;
+  min-height: 48px;
+}
+
+.icon-wrapper svg {
+  color: #1f2937;
+}
+
+/* ====== FORM STYLES ====== */
+
+.form-control {
+  padding: 0.75rem 1rem !important;
+  font-size: 1rem !important;
+  border: 2px solid #e5e7eb !important;
+  border-radius: 0.5rem !important;
+  background-color: #fff !important;
+  color: #1a1a1a !important;
+  transition: all 0.2s ease !important;
+  display: block !important;
+  width: 100% !important;
+}
+
+.form-control::placeholder {
+  color: #9ca3af !important;
+}
+
+.form-control:focus {
+  border-color: #000 !important;
+  box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.1) !important;
+  outline: 0 !important;
+  background-color: #fff !important;
+  color: #1a1a1a !important;
+}
+
+input[type="password"].form-control {
+  color: #1a1a1a !important;
+  -webkit-text-fill-color: #1a1a1a !important;
+}
+
+.btn-primary {
+  background-color: #000;
+  border: none;
+  padding: 0.75rem;
+  font-weight: 600;
+  font-size: 16px;
+  border-radius: 0.5rem;
+  transition: background-color 0.2s;
+  width: 100%;
+  cursor: pointer;
+  color: #fff;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background-color: #333;
+}
+
+.btn-primary:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+/* ====== TEXT UTILITIES ====== */
+
+.fs-2 {
+  font-size: 2rem !important;
+}
+
+.fs-5 {
+  font-size: 1.25rem !important;
+}
+
+.fw-bold {
+  font-weight: 700 !important;
+}
+
+.fw-semibold {
+  font-weight: 600 !important;
+}
+
+.text-secondary {
+  color: #737373 !important;
+}
+
+.text-black {
+  color: #1a1a1a !important;
+}
+
+.mb-1 {
+  margin-bottom: 0.25rem !important;
+}
+
+.mb-3 {
+  margin-bottom: 1rem !important;
+}
+
+.mb-4 {
+  margin-bottom: 1.5rem !important;
+}
+
+.ms-auto {
+  margin-left: auto !important;
+}
+
+.w-100 {
+  width: 100% !important;
+}
+
+.flex-grow-1 {
+  flex-grow: 1 !important;
+}
+
+.rounded-3 {
+  border-radius: 0.5rem !important;
+}
+
+.rounded-4 {
+  border-radius: 1rem !important;
+}
+
+.border-0 {
+  border: 0 !important;
+}
+
+.shadow-lg {
+  box-shadow: 0 1rem 3rem rgba(0, 0, 0, 0.175) !important;
+}
+
+.px-4 {
+  padding-left: 1.5rem !important;
+  padding-right: 1.5rem !important;
+}
+
+.pb-4 {
+  padding-bottom: 1.5rem !important;
+}
+
+.pb-0 {
+  padding-bottom: 0 !important;
+}
+
+/* ====== RESPONSIVE ====== */
+
+@media (max-width: 768px) {
+  .header {
+    padding: 15px 20px;
+  }
+
+  .logo {
+    font-size: 24px;
+  }
+
+  .title {
+    font-size: 28px;
+  }
+
+  .profile-text {
+    font-size: 16px;
+  }
+
+  .lock-status-card {
+    padding: 20px;
+  }
+
+  .buttons {
+    gap: 12px;
+  }
+
+  .modal-dialog {
+    margin: 1rem;
+    max-width: calc(100% - 2rem);
+  }
+
+  .modal-lg {
+    max-width: calc(100% - 2rem);
+  }
+
+  .fs-2 {
+    font-size: 1.5rem !important;
+  }
+
+  .fs-5 {
+    font-size: 1rem !important;
+  }
+}

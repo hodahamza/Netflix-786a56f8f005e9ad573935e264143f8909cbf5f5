@@ -1,0 +1,148 @@
+<div class="ambient-glow"></div>
+
+<div class="page-container">
+  <!-- Header -->
+  <div class="page-header">
+    <div>
+      <h1>Episodes</h1>
+      <p>Manage your series content</p>
+    </div>
+
+    <!-- Keep your existing goBack() -->
+    <button class="btn-back" (click)="goBack()">← Back to Seasons</button>
+  </div>
+
+  <!-- Loading & Error -->
+  <div *ngIf="loading" class="loading-spinner">
+    <div class="spinner"></div>
+    <p>Loading episodes...</p>
+  </div>
+
+  <div *ngIf="error" class="error-message form-container">
+    <p>{{ error }}</p>
+    <button class="btn-primary" (click)="loadEpisodes()">Retry</button>
+  </div>
+
+  <!-- Add Episode -->
+  <div class="form-container" *ngIf="!loading && !error">
+    <h2>Add New Episode</h2>
+
+    <div class="form-grid">
+      <input type="number" hidden disabled class="form-control" [(ngModel)]="newNumber" />
+
+      <div class="form-group">
+        <label>Title</label>
+        <input
+          type="text"
+          class="form-control large"
+          placeholder="Episode title"
+          [(ngModel)]="newTitle"
+        />
+      </div>
+
+      <div class="form-group">
+        <label>Duration</label>
+        <input type="number" class="form-control" placeholder="Minutes" [(ngModel)]="newDuration" />
+      </div>
+
+      <div class="form-group">
+        <label>Video URL</label>
+        <input
+          type="text"
+          class="form-control large"
+          placeholder="https://..."
+          [(ngModel)]="newVideoUrl"
+        />
+      </div>
+
+      <div class="form-actions">
+        <button class="btn-primary" (click)="addEpisode()">+ Add Episode</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Episodes Grid -->
+  <div *ngIf="!loading && !error && episodes.length" class="episodes-grid">
+    <div class="episode-card" *ngFor="let e of episodes">
+      <div class="red-accent"></div>
+
+      <div class="card-content">
+        <!-- View Mode -->
+        <ng-container *ngIf="editEpisodeId !== e.Id; else editBlock">
+          <div class="episode-header">
+            <span class="episode-number">EP {{ e.EpisodeNumber }}</span>
+            <h3 class="episode-title">{{ e.Title }}</h3>
+          </div>
+
+          <div class="episode-info">
+            <span class="episode-duration">
+              <span class="time-emoji">⏱️</span>
+              {{ e.DurationMinutes }} min
+            </span>
+
+            <!-- <a
+              *ngIf="e.VideoUrl"
+              [href]="e.VideoUrl"
+              target="_blank"
+              rel="noopener"
+              class="episode-watch-link"
+              >▶ Watch</a
+            > -->
+          </div>
+        </ng-container>
+
+        <!-- Edit Mode -->
+        <ng-template #editBlock>
+          <div class="episode-edit">
+            <input
+              disabled
+              type="number"
+              placeholder="Episode number"
+              class="form-control"
+              min="1"
+              [(ngModel)]="editNumber"
+            />
+            <input
+              type="text"
+              placeholder="Episode Title"
+              class="form-control large"
+              [(ngModel)]="editTitle"
+            />
+            <input
+              type="number"
+              placeholder="Episode Duration"
+              class="form-control"
+              [(ngModel)]="editDuration"
+            />
+            <input
+              type="text"
+              placeholder="Episode VideoUrl"
+              class="form-control large"
+              [(ngModel)]="editVideoUrl"
+            />
+          </div>
+        </ng-template>
+      </div>
+
+      <!-- Card Actions (keep your existing functions) -->
+      <div class="card-actions">
+        <ng-container *ngIf="editEpisodeId !== e.Id; else editActions">
+          <button class="btn-sm btn-edit" (click)="startEdit(e)">✏️ Edit</button>
+          <button class="btn-sm btn-delete" (click)="deleteEpisode(e.Id)">🗑️ Delete</button>
+        </ng-container>
+
+        <ng-template #editActions>
+          <button class="btn-sm btn-save" (click)="saveEdit(e.Id)">💾 Save</button>
+          <button class="btn-sm btn-cancel" (click)="cancelEdit()">✖ Cancel</button>
+        </ng-template>
+      </div>
+    </div>
+  </div>
+
+  <!-- Empty State -->
+  <div *ngIf="!loading && !error && (!episodes || episodes.length === 0)" class="empty-state">
+    <div class="empty-icon">🎬</div>
+    <h2>No Episodes Yet</h2>
+    <p>Add your first episode using the form above</p>
+  </div>
+</div>

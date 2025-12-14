@@ -1,0 +1,57 @@
+button {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    border: 1px solid #ffff;
+    background-color: transparent;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+    font-size: 14px;
+    cursor: pointer;
+    position: relative; /* مهم للـ tooltip */
+}
+
+button:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+/* الـ Tooltip */
+.tooltip-text {
+    visibility: hidden;
+    opacity: 0;
+    background-color: rgba(200, 200, 200, 0.95);
+    color: #1a1a1a;
+    text-align: center;
+    border-radius: 3px;
+    padding: 4px 18px;
+    position: absolute;
+    z-index: 1000;
+    bottom: 120%; /* فوق الزرار */
+    left: 50%;
+    transform: translateX(-50%);
+    white-space: nowrap;
+    font-size: 14px;
+    font-weight: 500;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+    pointer-events: none; /* عشان ميعملش مشاكل مع الـ hover */
+}
+
+/* السهم الصغير */
+.tooltip-text::after {
+    content: "";
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    border-width: 5px;
+    border-style: solid;
+    border-color: rgba(200, 200, 200, 0.95) transparent transparent transparent;
+}
+
+/* لما تعمل hover على الزرار */
+button:hover .tooltip-text {
+    visibility: visible;
+    opacity: 1;
+}

@@ -1,0 +1,138 @@
+  /* إعدادات الخطوط والأساسيات */
+  @import url('https://fonts.googleapis.com/css2?family=Helvetica+Neue:wght@300;400;500;700&display=swap');
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    background-color: #f3f3f3;
+    /* خلفية رمادية فاتحة جداً للصفحة */
+    color: #333;
+    line-height: 1.2;
+  }
+
+  /* --- Header --- */
+  header {
+    background-color: #000;
+    /* هيدر أسود */
+    height: 70px;
+    padding: 0 4%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .logo {
+    color: #e50914;
+    font-size: 30px;
+    font-weight: bold;
+    text-decoration: none;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  .user-menu {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+  }
+
+  .avatar-small {
+    width: 32px;
+    height: 32px;
+    border-radius: 4px;
+    background-color: #0080ff;
+    /* الأزرق المميز */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 18px;
+  }
+
+  .caret {
+    color: #fff;
+    font-size: 12px;
+  }
+
+  /* --- Main Content --- */
+  main {
+    background-color: #fff;
+    max-width: 100%;
+    height: calc(100vh - 70px);
+    /* ارتفاع الشاشة ناقص الهيدر */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 60px;
+    /* مسافة من الأعلى */
+  }
+
+  .content-container {
+    max-width: 800px;
+    text-align: center;
+    padding: 0 20px;
+  }
+
+  /* Icon */
+  .page-icon {
+    font-size: 50px;
+    color: #e50914;
+    /* لون أحمر */
+    margin-bottom: 25px;
+    display: inline-block;
+  }
+
+  /* Title & Text */
+  h1 {
+    font-size: 32px;
+    font-weight: 700;
+    margin-bottom: 25px;
+    color: #333;
+  }
+
+  p {
+    font-size: 16px;
+    color: #333;
+    line-height: 1.5;
+    margin-bottom: 20px;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+    text-align: left;
+  }
+
+  .help-link {
+    color: #0073e6;
+    text-decoration: none;
+  }
+
+  .help-link:hover {
+    text-decoration: underline;
+  }
+
+  /* Button */
+  .submit-btn {
+    background-color: #e50914;
+    color: white;
+    border: none;
+    border-radius: 2px;
+    padding: 12px 24px;
+    font-size: 13px;
+    /* حجم الخط أصغر قليلاً كما في الصورة */
+    font-weight: 700;
+    text-transform: uppercase;
+    cursor: pointer;
+    margin-top: 20px;
+    box-shadow: 0 1px 1px rgba(0, 0, 0, 0.2);
+    transition: background 0.2s;
+  }
+
+  .submit-btn:hover {
+    background-color: #f6121d;
+  }

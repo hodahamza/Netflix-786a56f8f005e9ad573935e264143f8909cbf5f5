@@ -1,0 +1,43 @@
+<app-navbar></app-navbar>     
+
+    <main>
+        <!-- User Info Header -->
+        <div class="user-header">
+            <div class="avatar">
+                <i class="fa-regular fa-face-smile"></i>
+            </div>
+            <span class="username">agrh826</span>
+        </div>
+
+        <h1>Sign in to the account you’re transferring to</h1>
+
+        <p class="info-text">
+            Enter the email (or phone number) of the existing account you’d like to transfer your profile to.
+        </p>
+
+        <p class="info-text">
+            This can be an account that belongs to someone in your household or an account that you’ve already set up.
+        </p>
+
+        <div class="form-area">
+            <label class="form-label">Sign in to the account you're transferring to</label>
+            
+            <div class="input-group">
+                <!-- تم وضع القيمة الافتراضية كما في الصورة -->
+                <input type="text" class="input-field" [(ngModel)]="inputValue">
+            </div>
+
+            <!-- تم إزالة حقل الباسورد كما طلبت -->
+
+            <div style="margin-top: 10px;">
+                <span style="font-size: 14px; color: #737373;">This account must have a password to use this feature.</span>
+                <a href="#" class="reset-link">Create or reset password.</a>
+            </div>
+            
+            <div class="buttons-container">
+                <button class="back-btn">Back</button>
+                <button class="next-btn"(click)="onTransfer()">Next</button>
+            </div>
+        </div>
+
+    </main>

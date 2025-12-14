@@ -1,0 +1,185 @@
+<div class="page-container">
+  <div class="page-header">
+    <h1>{{ isEditMode ? 'Edit TV Show' : 'Add New TV Show' }}</h1>
+    <div class="d-flex justify-content-end">
+      <button class="btn btn-secondary my-2" routerLink="/admin/tv-shows">← Back to List</button>
+    </div>
+  </div>
+
+  <form [formGroup]="tvShowForm" (ngSubmit)="onSubmit()" class="tv-form">
+    <div class="form-grid">
+      <!-- Left Column -->
+      <div class="form-section">
+        <h2 class="section-title">Basic Information</h2>
+
+        <div class="form-group">
+          <label>Title *</label>
+          <input
+            type="text"
+            formControlName="Title"
+            class="form-control"
+            placeholder="Enter TV show title"
+          />
+          <small
+            *ngIf="tvShowForm.get('Title')?.invalid && tvShowForm.get('Title')?.touched"
+            class="error"
+          >
+            Title is required
+          </small>
+        </div>
+
+        <div class="form-group">
+          <label>Description *</label>
+          <textarea
+            formControlName="Description"
+            class="form-control"
+            rows="5"
+            placeholder="Enter a short description"
+          ></textarea>
+          <small
+            *ngIf="tvShowForm.get('Description')?.invalid && tvShowForm.get('Description')?.touched"
+            class="error"
+          >
+            Description is required
+          </small>
+        </div>
+
+        <h2 class="section-title">Genres & Cast</h2>
+
+        <div class="form-group">
+          <label>Genres</label>
+          <div class="inline-select">
+            <select class="form-control" #genreSelect>
+              <option value="">Select genre...</option>
+              <option *ngFor="let g of availableGenres" [value]="g.Id">{{ g.Name }}</option>
+            </select>
+            <button
+              type="button"
+              class="btn btn-secondary btn-sm"
+              (click)="addGenreById(genreSelect.value)"
+            >
+              Add
+            </button>
+          </div>
+
+          <div class="tag-list" *ngIf="selectedGenres.length">
+            <span class="tag" *ngFor="let s of selectedGenres">
+              {{ s.Name }}
+              <button type="button" class="remove-tag" (click)="removeGenre(s.Id)">×</button>
+            </span>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Cast</label>
+          <div class="inline-select">
+            <select class="form-control" #castSelect>
+              <option value="">Select cast member...</option>
+              <option *ngFor="let c of availableCast" [value]="c.Id">{{ c.Name }}</option>
+            </select>
+            <button
+              type="button"
+              class="btn btn-secondary btn-sm"
+              (click)="addCastById(castSelect.value)"
+            >
+              Add
+            </button>
+          </div>
+
+          <div class="cast-grid" *ngIf="selectedCast.length">
+            <div class="cast-item" *ngFor="let c of selectedCast">
+              <img [src]="c.PhotoUrl || 'assets/profile-icon.png'" alt="{{ c.Name }}" />
+              <div class="cast-name">
+                {{ c.Name }}
+                <button type="button" class="remove-tag" (click)="removeCast(c.Id)">×</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column -->
+      <div class="form-section">
+        <div class="form-row">
+          <div class="form-group">
+            <label>Poster URL</label>
+            <input
+              type="url"
+              formControlName="PosterUrl"
+              class="form-control"
+              placeholder="https://..."
+            />
+          </div>
+          <div class="form-group">
+            <label for="trailerUrl">Trailer URL</label>
+            <input
+              type="url"
+              id="trailerUrl"
+              formControlName="TrailerUrl"
+              class="form-control"
+              placeholder="https://example.com/trailer.mp4"
+            />
+          </div>
+          <div class="form-group">
+            <label for="releaseYear">Release Year *</label>
+            <input
+              type="number"
+              id="releaseYear"
+              formControlName="ReleaseYear"
+              class="form-control"
+              min="1900"
+              max="2100"
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="ageRating">Age Rating</label>
+            <select id="ageRating" formControlName="AgeRating" class="form-control">
+              @for (item of ageRating; track $index) {
+              <option [ngValue]="item.value">{{ item.label }}</option>
+              }
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="language">Language</label>
+            <select id="language" formControlName="Language" class="form-control">
+              <option value="" disabled selected>Select a language</option>
+
+              @for (lang of languages; track $index) {
+              <option [value]="lang">{{ lang }}</option>
+              }
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="audioType">Audio Type</label>
+            <select id="audioType" formControlName="AudioType" class="form-control">
+              <option value="" disabled selected>Select an Audio</option>
+
+              @for (Audio of Audios; track $index) {
+              <option [value]="Audio">{{ Audio }}</option>
+              }
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group checkbox-group align-items-start justify-content-center px-1 py-3">
+          <label class="d-flex align-items-center gap-2">
+            <input type="checkbox" formControlName="IsFeatured" />
+            <span>Mark as Featured</span>
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-actions">
+      <button type="button" class="btn btn-secondary" routerLink="/admin/tv-shows">Cancel</button>
+      <button type="submit" class="btn btn-primary" [disabled]="tvShowForm.invalid || loading">
+        {{ loading ? 'Saving...' : isEditMode ? 'Update TV Show' : 'Create TV Show' }}
+      </button>
+    </div>
+  </form>
+</div>

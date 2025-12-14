@@ -1,0 +1,73 @@
+<header>
+  <a href="#" class="logo">NETFLIX</a>
+  <div class="user-menu">
+    <div class="avatar-small">
+      <i class="fa-regular fa-face-smile"></i>
+    </div>
+    <i class="fa-solid fa-caret-down caret"></i>
+  </div>
+</header>
+
+<main>
+  <!-- Back Arrow -->
+
+  <h1 class="d-flex gap-2 align-items-center">
+    <a routerLink="/profile-settings" class="back-link"> <i class="fa-solid fa-arrow-left"></i> </a
+    >Manage privacy and data settings
+  </h1>
+
+  <!-- Viewing Privacy Section -->
+  <div class="section-title">Viewing Privacy</div>
+  <div class="card-container">
+    <!-- Profile Lock -->
+    <a routerLink="" class="settings-item">
+      <div class="item-icon">
+        <i class="fa-solid fa-lock"></i>
+      </div>
+      <div class="item-content">
+        <span class="item-title">Profile Lock</span>
+        <span class="item-desc">Require a PIN to access this profile</span>
+      </div>
+      <div class="chevron">
+        <i class="fa-solid fa-chevron-right"></i>
+      </div>
+    </a>
+
+    <!-- Viewing Activity -->
+    <a routerLink="/viewing-activity" class="settings-item">
+      <div class="item-icon">
+        <i class="fa-solid fa-clock-rotate-left"></i>
+      </div>
+      <div class="item-content">
+        <span class="item-title">Viewing activity</span>
+        <span class="item-desc">Manage your watch history and ratings</span>
+      </div>
+      <div class="chevron">
+        <i class="fa-solid fa-chevron-right"></i>
+      </div>
+    </a>
+  </div>
+
+  <!-- Data Privacy Section -->
+  <div class="section-title">Data Privacy</div>
+  <div class="card-container">
+    <div class="data-card-content">
+      <div class="item-content">
+        <span class="item-title" style="margin-bottom: 10px"
+          >Allow matched identifier communications</span
+        >
+        <span class="item-desc" style="line-height: 1.5">
+          Use privacy protected contact information from my Netflix account to display relevant
+          marketing on third party services. <a href="#" class="learn-more">Learn more</a> about
+          “Matched Identifier Communications”.
+        </span>
+      </div>
+      <label class="toggle-switch">
+        <input type="checkbox" checked />
+        <span class="slider"></span>
+      </label>
+    </div>
+
+    <a href="#" class="opt-out-btn">Opt Out of All</a>
+  </div>
+</main>

@@ -1,0 +1,207 @@
+<header>
+  <div class="main-header">
+    <nav
+      class="navbar navbar-expand-lg text-white fs-5 fw-normal px-5 py-2"
+      [class]="{
+        'scrolled': isHomeNav()===true && scrolled,
+        'home-navbar': isHomeNav() === true,
+        'custom-nav': isHomeNav()===false
+      }"
+    >
+      <a  class="logo">
+        <img
+          src="https://upload.wikimedia.org/wikipedia/commons/0/08/Netflix_2015_logo.svg"
+          alt="Netflix"
+          class="logo-img w-100"
+        />
+      </a>
+
+      <!-- Toggle for mobile -->
+      <button
+        class="navbar-toggler"
+        type="button"
+        data-bs-toggle="collapse"
+        data-bs-target="#navbarContent"
+      >
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <!-- Nav items -->
+      <div class="collapse navbar-collapse" id="navbarContent">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+          <li class="nav-item"><a class="nav-link " routerLink="home">Home</a></li>
+          <li class="nav-item"><a class="nav-link" routerLink="tvshows">Shows</a></li>
+          <li class="nav-item"><a class="nav-link" routerLink="movies">Movies</a></li>
+          <li class="nav-item"><a class="nav-link" routerLink="newPopular">New & Popular</a></li>
+          <li class="nav-item"><a class="nav-link" routerLink="mylist">My List</a></li>
+          <li class="nav-item"><a class="nav-link" routerLink="browseByLanguage">Browse by Languages</a></li>
+        </ul>
+
+        <!-- Right Side -->
+        <div class="d-flex align-items-center gap-3">
+          <!-- Search with expand animation -->
+          <div class="search-container" [class.active]="isSearchOpen">
+            <div class="search-form">
+              <button 
+                type="button"
+                class="btn text-white fs-5 search-btn" 
+                (click)="toggleSearch()"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  width="24"
+                  height="24"
+                  data-icon="MagnifyingGlassMedium"
+                  aria-hidden="true"
+                  class="search-icon"
+                  xmlns="http://www.w3.org/2000/svg"
+                  fill="none"
+                  role="img"
+                >
+                  <path
+                    fill="currentColor"
+                    fill-rule="evenodd"
+                    d="M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0m-1.38 7.03a9 9 0 1 1 1.41-1.41l5.68 5.67-1.42 1.42z"
+                    clip-rule="evenodd"
+                  ></path>
+                </svg>
+              </button>
+              <input
+                #searchInput
+                type="text"
+                [(ngModel)]="searchQuery"
+                (ngModelChange)="onSearchInput()"
+                name="search"
+                placeholder="Search By Title"
+                class="search-input"
+                [class.show]="isSearchOpen"
+              />
+            </div>
+          </div>
+
+          <!-- Notifications -->
+          <div class="position-relative">
+            <button class="btn text-white fs-5">
+              <svg
+                viewBox="0 0 24 24"
+                width="24"
+                height="24"
+                data-icon="BellMedium"
+                aria-hidden="true"
+                xmlns="http://www.w3.org/2000/svg"
+                fill="none"
+                role="img"
+              >
+                <path
+                  fill="currentColor"
+                  fill-rule="evenodd"
+                  d="M13 4.07A7 7 0 0 1 19 11v4.25q1.58.12 3.1.28l-.2 2a93 93 0 0 0-19.8 0l-.2-2q1.52-.15 3.1-.28V11a7 7 0 0 1 6-6.93V2h2zm4 11.06V11a5 5 0 0 0-10 0v4.13a97 97 0 0 1 10 0m-8.37 4.24C8.66 20.52 10.15 22 12 22s3.34-1.48 3.37-2.63c.01-.22-.2-.37-.42-.37h-5.9c-.23 0-.43.15-.42.37"
+                  clip-rule="evenodd"
+                ></path>
+              </svg>
+            </button>
+          </div>
+
+          <!-- Profile dropdown -->
+       <!-- Profile dropdown -->
+<div class="dropdown profile-dropdown position-relative" 
+     (mouseenter)="showProfileDropdown()" 
+     (mouseleave)="hideProfileDropdown()">
+  <button class="btn text-white dropdown-toggle d-flex align-items-center gap-2">
+    <img
+      src="https://occ-0-3310-56.1.nflxso.net/dnm/api/v6/vN7bi_My87NPKvsBoib006Llxzg/AAAABStlS0MPUGcy6Ovyeia-3ddnnXNb2Lri4P4H4QCFuR_yaGs0umyqHUDOZcOBKF8MFUGHX07txAW70z7wq_S9AKGQ_MixrLQ.png?r=a4b"
+      width="32"
+      height="32"
+      class="rounded profile-avatar"
+    />
+  </button>
+
+  <ul class="dropdown-menu  profile-menu" 
+  (mouseenter)="dropDownHovered()" 
+  (mouseleave)="dropDownMouseLeave()"
+      [class.show]="isProfileDropdownOpen">
+    <!-- Profiles Section -->
+    @for (p of otherPorfiles(); track $index) {
+
+      <li class="profile-item" #profileItem  (click)="onProfileClick(p)">
+        <div>
+          <img  [src]="getProfileImage(p.ProfileName)"
+             width="32" height="32" class="rounded">
+        <span class="ms-2">{{p.ProfileName}}</span>
+        </div>
+        @if(p.IsLocked){
+            <i class="fa-solid fa-lock ms-auto"></i>
+        }
+      </li>
+    }
+
+    
+   
+    
+    <li><hr class="dropdown-divider" /></li>
+    
+    <!-- Menu Items -->
+    <li class="menu-item" routerLink="/settings/profiles">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M16.2929 3.29289C16.6834 2.90237 17.3166 2.90237 17.7071 3.29289L20.7071 6.29289C21.0976 6.68342 21.0976 7.31658 20.7071 7.70711L8.70711 19.7071C8.51957 19.8946 8.26522 20 8 20H5C4.44772 20 4 19.5523 4 19V16C4 15.7348 4.10536 15.4804 4.29289 15.2929L16.2929 3.29289Z" fill="currentColor"/>
+      </svg>
+      <span>Manage Profiles</span>
+    </li>
+    
+    <li class="menu-item" (click)="OnTransferProfile()">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M16 8V16H8V8H16ZM18 6H6C5.44772 6 5 6.44772 5 7V17C5 17.5523 5.44772 18 6 18H18C18.5523 18 19 17.5523 19 17V7C19 6.44772 18.5523 6 18 6Z" fill="currentColor"/>
+        <path d="M3 10H2V20C2 20.5523 2.44772 21 3 21H13V20H3V10Z" fill="currentColor"/>
+      </svg>
+      <span>Transfer Profile</span>
+    </li>
+    
+    <li class="menu-item" routerLink="/settings/overview">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M12 2C6.48 2 2 6.48 2 12C2 17.52 6.48 22 12 22C17.52 22 22 17.52 22 12C22 6.48 17.52 2 12 2ZM12 5C13.66 5 15 6.34 15 8C15 9.66 13.66 11 12 11C10.34 11 9 9.66 9 8C9 6.34 10.34 5 12 5ZM12 19.2C9.5 19.2 7.29 17.92 6 15.98C6.03 13.99 10 12.9 12 12.9C13.99 12.9 17.97 13.99 18 15.98C16.71 17.92 14.5 19.2 12 19.2Z" fill="currentColor"/>
+      </svg>
+      <span>Account</span>
+    </li>
+    
+    <li class="menu-item">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M12 2C10.9 2 10 2.9 10 4C10 5.1 10.9 6 12 6C13.1 6 14 5.1 14 4C14 2.9 13.1 2 12 2ZM21 9H15V22H13V16H11V22H9V9H3V7H21V9Z" fill="currentColor"/>
+      </svg>
+      <span>Help Center</span>
+    </li>
+    
+    <li><hr class="dropdown-divider" /></li>
+    
+    <li class="menu-item text-center">
+      <span>Sign out of Netflix</span>
+    </li>
+  </ul>
+</div>
+        </div>
+      </div>
+    </nav>
+  </div>
+
+  <ng-content select="[sub-header]"></ng-content>
+  @if (isShowSubHeader()) {
+  <div class="sub-header px-5  d-flex gap-3 align-items-center" [class.scrolled]="scrolled">
+    <span>{{ subHeaderTitle() }}</span>
+    <div class="dropdown-container">
+      <button class="genres-btn" (click)="toggleDropdown($event)" type="button">
+        Genres
+        <span class="arrow" [class.rotated]="isOpen">▼</span>
+      </button>
+
+      <div class="dropdown-content" [class.show]="isOpen">
+        <div class="genres-grid">
+          @for (genre of genres; track genre) {
+          <div class="genre-item" (click)="selectGenre(genre.Id)">
+            {{ genre.Name.toString() }}
+          </div>
+          }
+        </div>
+      </div> 
+    </div>
+  </div>
+  }
+</header>

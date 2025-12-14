@@ -1,0 +1,19 @@
+<header class="header">
+  <div class="header-container">
+    <div class="logo">
+      <a routerLink="/" class="logo">
+        <img
+          src="https://upload.wikimedia.org/wikipedia/commons/0/08/Netflix_2015_logo.svg"
+          alt="Netflix"
+          class="logo-img"
+        />
+      </a>
+    </div>
+    @if (userToken ==='') {
+
+    <button class="signin-btn">Sign in</button>
+    } @else{
+    <button class="signin-btn" (click)="signOut()">Sign Out</button>
+    }
+  </div>
+</header>

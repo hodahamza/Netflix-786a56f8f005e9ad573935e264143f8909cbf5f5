@@ -1,0 +1,14 @@
+ @if (showModal()) {
+    
+<app-media-modal (closeModal)="onCloseModal()"></app-media-modal>
+}
+<main>
+    
+   <section>
+
+      @for (media of allMediaData(); track $index) {
+         <app-media-card [media]="media" (infoButtonClick)="onInfoBtnClicked(media)" (addToListClicked)="addToListClicked($event)" ></app-media-card>
+      }
+   </section>
+
+</main> 

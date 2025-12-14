@@ -1,0 +1,195 @@
+    /* إعدادات الخطوط والأساسيات */
+    @import url('https://fonts.googleapis.com/css2?family=Helvetica+Neue:wght@300;400;500;700&display=swap');
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+      background-color: #f3f3f3;
+      /* خلفية الصفحة رمادية فاتحة جداً */
+      color: #333;
+      line-height: 1.2;
+    }
+
+    /* --- Header --- */
+    header {
+      background-color: #000;
+      height: 70px;
+      padding: 0 4%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      color: #e50914;
+      font-size: 30px;
+      font-weight: bold;
+      text-decoration: none;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .user-menu {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+    }
+
+    .avatar-small {
+      width: 32px;
+      height: 32px;
+      border-radius: 4px;
+      background-color: #0080ff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 18px;
+    }
+
+    .caret {
+      color: #fff;
+      font-size: 12px;
+    }
+
+    /* --- Main Content --- */
+    main {
+      background-color: #fff;
+      max-width: 100%;
+      min-height: calc(100vh - 70px);
+      padding: 40px 4%;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      /* محاذاة لليسار */
+    }
+
+    .container {
+      max-width: 1000px;
+      width: 100%;
+    }
+
+    h1 {
+      font-size: 32px;
+      font-weight: 400;
+      /* خط عادي ليس غامق جداً */
+      margin-bottom: 20px;
+      color: #333;
+    }
+
+    /* The Gray Box */
+    .settings-box {
+      background-color: #f4f4f4;
+      /* لون الصندوق الرمادي */
+      padding: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 15px;
+    }
+
+    .settings-text {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .setting-title {
+      font-weight: 700;
+      font-size: 16px;
+      color: #333;
+    }
+
+    .setting-desc {
+      font-size: 16px;
+      color: #333;
+    }
+
+    /* Toggle Switch */
+    .toggle-wrapper {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 14px;
+      color: #333;
+    }
+
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 50px;
+      height: 28px;
+    }
+
+    .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .slider {
+      position: absolute;
+      cursor: pointer;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-color: #ccc;
+      transition: .4s;
+      border-radius: 34px;
+    }
+
+    .slider:before {
+      position: absolute;
+      content: "";
+      height: 22px;
+      width: 22px;
+      left: 4px;
+      bottom: 3px;
+      background-color: white;
+      transition: .4s;
+      border-radius: 50%;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+    }
+
+    input:checked+.slider {
+      background-color: #2b7de9;
+      /* الأزرق الخاص بنتفليكس */
+    }
+
+    input:checked+.slider:before {
+      transform: translateX(20px);
+    }
+
+    /* Footer Text */
+    .info-paragraph {
+      font-size: 13px;
+      color: #666;
+      line-height: 1.4;
+      margin-bottom: 30px;
+      max-width: 900px;
+    }
+
+    /* Done Button */
+    .done-btn {
+      background-color: #0080ff;
+      color: white;
+      border: none;
+      border-radius: 2px;
+      padding: 12px 30px;
+      font-size: 16px;
+      font-weight: 500;
+      cursor: pointer;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+    }
+
+    .done-btn:hover {
+      background-color: #0073e6;
+    }

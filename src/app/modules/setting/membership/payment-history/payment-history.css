@@ -1,0 +1,265 @@
+/* إعدادات الخطوط والأساسيات */
+@import url('https://fonts.googleapis.com/css2?family=Helvetica+Neue:wght@300;400;500;700&display=swap');
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  background-color: #fff;
+  color: #333;
+  line-height: 1.2;
+}
+
+/* --- Header --- */
+header {
+  padding: 0 4%;
+  height: 70px;
+  border-bottom: 1px solid #e6e6e6;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  background: #fff;
+  z-index: 100;
+}
+
+.logo {
+  color: #e50914;
+  font-size: 30px;
+  font-weight: bold;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.user-menu {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+}
+
+.avatar-small {
+  width: 32px;
+  height: 32px;
+  border-radius: 4px;
+  background-color: #0080ff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 18px;
+}
+
+/* --- Main Content --- */
+main {
+  max-width: 1024px;
+  margin: 0 auto;
+  padding: 30px 4%;
+}
+
+/* Title Section */
+.page-header {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.back-arrow {
+  font-size: 24px;
+  color: #333;
+  text-decoration: none;
+}
+
+h1 {
+  font-size: 32px;
+  font-weight: 700;
+  color: #333;
+}
+
+/* Monthly Payment Box */
+.section-label {
+  font-size: 16px;
+  color: #555;
+  margin-bottom: 10px;
+  font-weight: 500;
+}
+
+.payment-box {
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  overflow: hidden;
+  margin-bottom: 40px;
+}
+
+.gradient-line {
+  height: 6px;
+  background: linear-gradient(90deg, #382c6c 0%, #b82d92 50%, #e50914 100%);
+  width: 100%;
+}
+
+.box-content {
+  padding: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.plan-name {
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 8px;
+  display: block;
+}
+
+.billing-date {
+  font-size: 16px;
+  color: #555;
+}
+
+.current-price {
+  font-size: 18px;
+  font-weight: 700;
+}
+
+/* Table Section */
+.table-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 15px;
+}
+
+.table-title {
+  font-size: 18px;
+  font-weight: 500;
+  color: #333;
+}
+
+.info-icon {
+  color: #555;
+  font-size: 16px;
+}
+
+.history-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.history-table th {
+  text-align: left;
+  padding: 10px 0;
+  border-bottom: 1px solid #ccc;
+  font-weight: 700;
+  color: #333;
+}
+
+.history-table td {
+  padding: 20px 0;
+  border-bottom: 1px solid #e6e6e6;
+  vertical-align: top;
+  color: #333;
+}
+
+/* Columns Widths */
+.col-date {
+  width: 15%;
+}
+
+.col-desc {
+  width: 35%;
+}
+
+.col-method {
+  width: 20%;
+}
+
+.col-invoice {
+  width: 15%;
+}
+
+.col-total {
+  width: 15%;
+  text-align: right;
+}
+
+.payment-method-cell {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.pm-icon {
+  color: #0073e6;
+  font-size: 24px;
+}
+
+.pm-details {
+  display: flex;
+  flex-direction: column;
+  font-size: 12px;
+  color: #333;
+}
+
+.dots {
+  font-weight: bold;
+  letter-spacing: 1px;
+  font-size: 16px;
+  line-height: 10px;
+}
+
+.invoice-link {
+  color: #333;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.invoice-link:hover {
+  text-decoration: underline;
+}
+
+.price-total {
+  font-weight: 700;
+  display: block;
+  margin-bottom: 5px;
+}
+
+.price-vat {
+  font-size: 12px;
+  color: #737373;
+  display: block;
+}
+
+.footer-note {
+  margin-top: 20px;
+  color: #737373;
+  font-size: 14px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+
+  .history-table th:nth-child(3),
+  .history-table td:nth-child(3),
+  .history-table th:nth-child(4),
+  .history-table td:nth-child(4) {
+    display: none;
+    /* إخفاء بعض الأعمدة في الموبايل للتبسيط */
+  }
+
+  .col-desc {
+    width: 50%;
+  }
+
+  .col-total {
+    text-align: right;
+  }
+}

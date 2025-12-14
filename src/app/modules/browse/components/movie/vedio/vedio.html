@@ -1,0 +1,70 @@
+<div class="vedio-wrraper w-100 position-relative">
+  @if(showImage()) {
+  <div class="w-100 h-100">
+    <!-- <img src="https://image.tmdb.org/t/p/w500/39wmItIWsg5sZMyRUHLkWBcuVCM.jpg"  alt="" class="w-100"> -->
+    <img [src]="mediaData()?.PosterUrl" [alt]="mediaData()?.Title" />
+  </div>
+  }@else if (!showImage()) {
+  <video
+    #vedioPlayer
+    class="vedio"
+    src="https://www.w3schools.com/html/mov_bbb.mp4"
+    [muted]="isMuted"
+    (ended)="onVedioEnded()"
+    autoplay
+    playsinline
+  ></video>
+  }
+
+  <div class="content">
+    <div class="data" [class.fade]="fadeDesc()" [class.show]="showDescription()">
+      <p>{{ mediaData()?.Description!|truncatePipe:200}}</p>
+    </div>
+    <div class="buttons d-flex align-items-center justify-content-between">
+      <div class="left-btns">
+        <app-play-btn
+          [btnClass]="'large'"
+         
+          [media]="mediaData()"
+        ></app-play-btn>
+
+        <app-info-btn
+          [btnClass]="'large'"
+          
+          [media]="mediaData()"
+        ></app-info-btn>
+      </div>
+      <div class="mute-btn">
+        @if (showMute()===true) {
+        <button (click)="toggleMute()">
+          @if (isMuted) {
+          <svg class="icon-small" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"
+            />
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M17 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2"
+            />
+          </svg>
+          } @else {
+          <svg class="icon-small" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"
+            />
+          </svg>
+          }
+        </button>
+        }
+      </div>
+    </div>
+  </div>
+</div>

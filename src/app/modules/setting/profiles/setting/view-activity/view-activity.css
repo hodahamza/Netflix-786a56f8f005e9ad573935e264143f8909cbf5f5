@@ -1,0 +1,231 @@
+:host ::ng-deep app-navbar nav {
+  background-color: black !important;
+}
+:host ::ng-deep app-navbar nav svg {
+  color: white !important;
+}
+
+.avatar-small {
+  width: 32px;
+  height: 32px;
+  border-radius: 4px;
+  background-color: #0080ff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 18px;
+}
+
+.caret {
+  color: #fff;
+  font-size: 12px;
+}
+
+/* --- Main Content --- */
+.wrapper{
+  background-color: #f2f2f2;
+  
+}
+main {
+  max-width: 1024px;
+  margin: 0 auto;
+  min-height: calc(100vh - 70px);
+  padding: 30px 4%;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Top Section */
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 10px;
+}
+
+h1 {
+  font-size: 32px;
+  font-weight: 400;
+  margin-bottom: 5px;
+  color: #333;
+}
+
+.top-avatar-box {
+  /* الأيقونة الكبيرة الزرقاء في أعلى اليمين كما في الصورة */
+  width: 50px;
+  height: 50px;
+  background-color: #0080ff;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.top-avatar-box i {
+  color: white;
+  font-size: 28px;
+}
+
+/* Tabs */
+.tabs {
+  margin-bottom: 20px;
+  display: flex;
+  gap: 20px;
+  font-size: 18px;
+}
+
+.tab-active {
+  font-weight: 700;
+  /* Watching is bold */
+  color: #333;
+  cursor: default;
+}
+
+.tab-link {
+  color: #0073e6;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.tab-link:hover {
+  text-decoration: underline;
+}
+
+/* Activity List */
+.activity-list {
+  list-style: none;
+  border-top: 1px solid #ccc;
+}
+
+.activity-item {
+  display: flex;
+  align-items: center;
+  padding: 15px 10px;
+  border-bottom: 1px solid #e6e6e6;
+  font-size: 16px;
+}
+
+.activity-item:nth-child(even) {
+  background-color: #f9f9f9;
+  /* Striped effect slightly */
+}
+
+.item-date {
+  width: 120px;
+  color: #333;
+  font-weight: 400;
+  flex-shrink: 0;
+}
+
+.item-title {
+  flex-grow: 1;
+  color: #0073e6;
+  text-decoration: none;
+  padding-right: 20px;
+}
+
+.item-title:hover {
+  text-decoration: underline;
+}
+
+.item-report {
+  color: #333;
+  text-decoration: none;
+  font-size: 14px;
+  margin-right: 15px;
+  white-space: nowrap;
+}
+
+.item-report:hover {
+  text-decoration: underline;
+}
+
+.item-icon {
+  color: #333;
+  font-size: 20px;
+  opacity: 0.7;
+  cursor: pointer;
+}
+
+/* Footer Actions */
+.list-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 30px;
+  padding-bottom: 50px;
+}
+
+.left-buttons {
+  display: flex;
+  gap: 10px;
+}
+
+.btn {
+  padding: 10px 20px;
+  font-size: 16px;
+  border: none;
+  border-radius: 2px;
+  cursor: pointer;
+  font-weight: 500;
+}
+
+.btn-blue {
+  background-color: #0080ff;
+  color: white;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+.btn-blue:hover {
+  background-color: #0073e6;
+}
+
+.btn-gray {
+  background-color: #e6e6e6;
+  color: #333;
+  border: 1px solid #ccc;
+}
+
+.btn-gray:hover {
+  background-color: #dcdcdc;
+}
+
+.right-links {
+  display: flex;
+  gap: 20px;
+}
+
+.action-link {
+  color: #0073e6;
+  text-decoration: none;
+  font-size: 16px;
+}
+
+.action-link:hover {
+  text-decoration: underline;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .item-date {
+    width: 90px;
+    font-size: 14px;
+  }
+
+  .item-report {
+    display: none;
+  }
+
+  /* Hide 'Report a problem' text on mobile */
+  .list-footer {
+    flex-direction: column;
+    gap: 20px;
+    align-items: flex-start;
+  }
+
+  .right-links {
+    width: 100%;
+    justify-content: space-between;
+  }
+}

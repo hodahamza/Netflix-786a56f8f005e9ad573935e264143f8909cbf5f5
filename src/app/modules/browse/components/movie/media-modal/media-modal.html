@@ -1,0 +1,229 @@
+<div class="modal-backdrop-custom d-flex align-items-center justify-content-center"(click)="onBackdropClick($event)">
+  <div class="modal-content-custom">
+    <!-- صورة الفيلم -->
+    <div class="movie-header">
+      <!-- الصورة -->
+      @if (!showVideo()) {
+      <img [src]="tragetMediaData()?.PosterUrl" alt="Movie Scene" class="movie-image" />
+      }
+      
+      <!-- الفيديو -->
+      @if (showVideo()) {
+      <video 
+        class="movie-image trailer-video" 
+        [src]="tragetMediaData()?.TrailerUrl"
+        autoplay
+        [muted]="isMuted"
+        playsinline>
+      </video>
+      }
+
+      <div class="gradient-overlay"></div>
+
+      <button (click)="onCloseModal($event)" class="btn-close-custom">
+        <svg class="icon-close" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M6 18L18 6M6 6l12 12"
+          />
+        </svg>
+      </button>
+
+      <div class="movie-title-container">
+        <h1 class="movie-title">{{tragetMediaData()?.Title}}</h1>
+      </div>
+
+      <div class="controls-container">
+      
+        <app-play-btn [btnClass]="'large'" [media]="tragetMediaData()"></app-play-btn>
+        <app-add-to-list-btn class="modalAddToListBtn" [media]="tragetMediaData()"></app-add-to-list-btn>
+       
+      </div>
+
+      
+      <button (click)="toggleMute()" class="btn-mute">
+        @if (isMuted) {
+        <svg class="icon-small" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"
+          />
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M17 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2"
+          />
+        </svg>
+        } @else {
+        <svg class="icon-small" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"
+          />
+        </svg>
+        }
+      </button>
+    </div>
+
+    <div class="moadal-body px-5">
+      <div class="media-sub-info">
+        <div class="row">
+          <div class="col-lg-8">
+            <div class="movie-meta mb-3">
+              <span class="meta-item fw-bold">{{tragetMediaData()?.ReleaseYear}}</span>
+              <span class="meta-item fw-bold">{{tragetMediaData()?.DurationMinutes}}</span>
+              <span class="badge-custom ">HD</span>
+              <span class="badge-custom">+{{tragetMediaData()?.AgeRating}}</span>
+            </div>
+
+            <p class="movie-description">
+             {{tragetMediaData()?.Description}}
+            </p>
+          </div>
+
+          <div class="col-lg-4">
+            <div class="movie-details">
+              <div class="detail-item">
+                <span class="detail-label">Cast: </span>
+               @for (cast of tragetMediaData()?.Castings; track $index ; let l = $last) {
+    <span class="detail-value">
+      {{ cast.Name }}@if(!l){,}
+    </span>
+}
+                
+               
+              </div>
+
+              <div class="detail-item">
+             
+                <span class="detail-label">Genres: </span>
+                   @for (genre of tragetMediaData()?.GenresNames ; track $index ; let l = $last) {
+
+                     <span class="detail-value">
+                      {{genre.Name}}@if(!l){,}
+                    </span>
+                   }
+              </div>
+
+              <div class="detail-item">
+                <span class="detail-label">This Movie Is: </span>
+                <span class="detail-value">Gritty</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- ?  show -->
+       <!-- <p>{{tragetMediaData()?.Type}}</p>
+       <p>{{tragetMediaData()?.Type===1}}</p> -->
+
+        <!-- ? episode section -->
+@if(tragetMediaData()?.Type===1){
+  <div class="episodes-section mt-5">
+    <!-- Season Selector -->
+    <div class="season-selector-container">
+      <p class="fs-3 fw-bold d-inline-block me-3">Episodes</p>
+      
+      <div class="season-dropdown-wrapper">
+        <button 
+          class="season-dropdown-btn" 
+          (click)="toggleSeasonDropdown()"
+          [class.active]="showSeasonDropdown">
+          <span>Season {{selectedSeason}}</span>
+          <svg class="dropdown-icon" [class.rotated]="showSeasonDropdown" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+          </svg>
+        </button>
+        
+        <!-- القائمة المنسدلة -->
+        @if(showSeasonDropdown) {
+          <div class="season-dropdown-menu">
+            @for (season of Mediaseasons(); track season) {
+              <button 
+                class="season-option" 
+                [class.selected]="selectedSeason === season.SeasonNumber"
+                (click)="selectSeason(season.SeasonNumber)">
+                Season {{season.SeasonNumber}}
+                @if(selectedSeason === season.SeasonNumber) {
+                  <svg class="check-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                  </svg>
+                }
+              </button>
+            }
+          </div>
+        }
+      </div>
+    </div>
+
+    <!-- Episodes List -->
+    <div class="episodes-list mt-4">
+      @for (episode of getDisplayedEpisodes(); track episode.Id ; let i = $index ; let last = $last) {
+        <app-episodes-card [episode]="episode" [tvShowId]="tragetMediaData()?.Id"></app-episodes-card>
+        <!-- {{last}}
+        {{i}}
+        {{i>=9}}
+        {{!(last && i >= 9)}} -->
+         @if(!(last && i >= 9)) {
+        <hr />
+    }
+      }
+    </div>
+
+    <!-- Show More/Less Button -->
+    @if(shouldShowMoreButton()) {
+      <div class="show-more-container">
+        <button class="show-more-btn" (click)="toggleShowAllEpisodes()">
+          <svg class="chevron-icon" [class.rotated]="showAllEpisodes" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+          </svg>
+        </button>
+      </div>
+    }
+  </div>
+ 
+}
+
+      <div class="suggestions">
+        <h2 class="suggestion-title">More Like This</h2>
+        <div class="suggestion-movies-container">
+        
+          @for (media of genreData() ; track media.Id) {
+
+          <app-modal-card [movie]="media"></app-modal-card>
+          }
+        </div>
+      </div>
+      <div class="media-all-info mt-5">
+        <h3 class="mb-3 fw-normal">{{tragetMediaData()?.Title}}</h3>
+        <div class="detail-item mb-2">
+          <span class="detail-label">Director: </span>
+          <span class="detail-value text-white">elsobky </span>
+        </div>
+        <div class="detail-item mb-2">
+          <span class="detail-label">Cast: </span>
+          <!-- <span class="detail-value text-white">{{tragetMediaData()?.Cast?.toString??""}} </span> -->
+        </div>
+        <div class="detail-item mb-2">
+            <span class="detail-label">Genres: </span>
+          @for (g of tragetMediaData()?.GenresNames; track $index) {
+            
+            <span class="detail-value text-white">.{{g.Name}} </span>
+          }
+        
+        </div>
+        <div class="detail-item mb-2">
+          <span class="detail-label">Maturity: </span>
+          <span class="detail-value text-white">{{tragetMediaData()?.AgeRating}} </span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

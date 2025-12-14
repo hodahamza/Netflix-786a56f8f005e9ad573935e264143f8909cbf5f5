@@ -1,0 +1,147 @@
+
+@if (showModal()) {
+
+<app-media-modal (closeModal)="onCloseModal()"></app-media-modal>
+}
+
+<main>
+  <section class=" media-wrapper position-relative">
+    <app-vedio  ></app-vedio>
+    
+  </section>
+
+@if (!(todaysTvShows().length===0)) {
+  <section class="Today-selection">
+    <app-swipper
+      [Genere_movies]="todaysTvShows()"
+      swapperHeader="Today`s Top Picks For You"
+    ></app-swipper>
+  </section>
+}
+
+@if (!(SuggestionTvShows().length===0)) {
+  <section class="Suggestion TvShows">
+    <app-swipper
+      [Genere_movies]="SuggestionTvShows()"
+      swapperHeader="We Think You`ll Love This"
+    ></app-swipper>
+  </section>
+}
+
+@if (!(actionTvShows().length===0)) {
+  <section class="action TVShows">
+    <app-swipper
+      [Genere_movies]="actionTvShows()"
+      swapperHeader="Action Moviies"
+    ></app-swipper>
+  </section>
+}
+
+@if (!(crimeTvShows().length===0)) {
+  <section class="Crime TvShows">
+    <app-swipper
+      [Genere_movies]="crimeTvShows()"
+      swapperHeader="Crime TvShows"
+    ></app-swipper>
+  </section>
+}
+
+@if (!(romanticTvShows().length===0)) {
+  <section class="Romantic">
+    <app-swipper
+      [Genere_movies]="romanticTvShows()"
+      swapperHeader="Romantic TvShows"
+    ></app-swipper>
+  </section>
+}
+
+@if (!(familyTvShows().length===0)) {
+  <section class="familyTvShows">
+    <app-swipper
+      [Genere_movies]="familyTvShows()"
+      swapperHeader="family TvShows"
+    ></app-swipper>
+  </section>
+}
+
+@if (!(fantasyTvShows().length===0)) {
+  <section class="fantasy TvShows">
+    <app-swipper
+      [Genere_movies]="fantasyTvShows()"
+      swapperHeader="fantasy TvShows"
+    ></app-swipper>
+  </section>
+}
+
+@if (!(thrillerTvShows().length===0)) {
+  <section class="thriller TvShows">
+    <app-swipper
+      [Genere_movies]="thrillerTvShows()"
+      swapperHeader="thriller TvShows"
+    ></app-swipper>
+  </section>
+}
+
+@if (!(comedyTvShows().length===0)) {
+  <section class="Comedy TvShows">
+    <app-swipper
+      [Genere_movies]="comedyTvShows()"
+      swapperHeader="Comedy TvShows"
+    ></app-swipper>
+  </section>
+}
+
+@if (!(dramaTvShows().length===0)) {
+  <section class="Drama TvShows">
+    <app-swipper
+      [Genere_movies]="dramaTvShows()"
+      swapperHeader="Drama TvShows"
+    ></app-swipper>
+  </section>
+}
+
+@if (!(warrTvShows().length===0)) {
+  <section class="warr TvShows">
+    <app-swipper
+      [Genere_movies]="warrTvShows()"
+      swapperHeader="warr TvShows"
+    ></app-swipper>
+  </section>
+}
+
+@if (!(AdventureTvShows().length===0)) {
+  <section class="Adventure TvShows">
+    <app-swipper
+      [Genere_movies]="AdventureTvShows()"
+      swapperHeader="Adventure TvShows"
+    ></app-swipper>
+  </section>
+}
+
+@if (!(hostoryShows().length===0)) {
+  <section class="hostory Shows">
+    <app-swipper
+      [Genere_movies]="hostoryShows()"
+      swapperHeader="hostory Shows"
+    ></app-swipper>
+  </section>
+}
+@if (!(animeTvShows().length===0)) {
+  <section class="Anime Shows">
+    <app-swipper
+      [Genere_movies]="animeTvShows()"
+      swapperHeader="Anime Shows"
+    ></app-swipper>
+  </section>
+}
+@if (!(westernshows().length===0)) {
+  <section class="Anime Shows">
+    <app-swipper
+      [Genere_movies]="westernshows()"
+      swapperHeader="Western Shows"
+    ></app-swipper>
+  </section>
+}
+
+  
+</main>

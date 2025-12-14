@@ -1,0 +1,39 @@
+<app-navbar></app-navbar>
+
+<div class="setting-container">
+  <aside class="sidebar">
+    <a routerLink="/layout" class="back-link"> <i class="fa-solid fa-arrow-left"></i> Back to Netflix </a>
+
+    <ul class="sidebar-menu">
+      <li>
+        <a routerLink="overview" class="sidebar-item" routerLinkActive="active">
+          <i class="fa-solid fa-house"></i> Overview
+        </a>
+      </li>
+      <li>
+        <a routerLink="membership" class="sidebar-item" routerLinkActive="active">
+          <i class="fa-regular fa-credit-card"></i> Membership
+        </a>
+      </li>
+      <li>
+        <a routerLink="security" class="sidebar-item" routerLinkActive="active">
+          <i class="fa-solid fa-shield-halved"></i> Security
+        </a>
+      </li>
+      <!-- <li>
+        <a routerLink="kk" class="sidebar-item" routerLinkActive="active">
+          <i class="fa-solid fa-mobile-screen"></i> Devices
+        </a>
+      </li> -->
+      <li>
+        <a routerLink="profiles" class="sidebar-item" routerLinkActive="active">
+          <i class="fa-regular fa-id-card"></i> Profiles
+        </a>
+      </li>
+    </ul>
+  </aside>
+
+  <main class="main-content">
+    <router-outlet />
+  </main>
+</div>

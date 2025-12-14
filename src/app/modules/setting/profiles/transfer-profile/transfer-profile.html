@@ -1,0 +1,52 @@
+<app-navbar></app-navbar>
+  <main>
+        <h1>Start your profile transfer</h1>
+
+        <!-- Profile Section -->
+        <div class="profile-info">
+            <div class="profile-avatar">
+                <!-- استخدام أيقونة وجه بسيط لمحاكاة الصورة -->
+                 <!-- {{state.img}} -->
+                <img class="w-100" [src]="state.img" alt="">
+            </div>
+            <span class="profile-name">{{state.name}}</span>
+        </div>
+
+        <a href="#" class="transfer-link">Transfer a different profile</a>
+
+        <!-- Action Button -->
+        <button class="start-btn" (click)="onstartProfileClicked()">Start Profile Transfer</button>
+        <a href="#" class="learn-more">Learn More</a>
+
+        <!-- Features List -->
+        <h3 class="features-title">We made it easy to transfer this profile</h3>
+
+        <div class="features-list">
+            <!-- Feature 1 -->
+            <div class="feature-item">
+                <i class="fa-solid fa-glasses feature-icon"></i>
+                <div class="feature-text">
+                    Transfer recommendations, viewing history, My List, saved games, settings and more
+                </div>
+            </div>
+
+            <!-- Feature 2 -->
+            <div class="feature-item">
+                <i class="fa-regular fa-user feature-icon"></i> <!-- أيقونة مستخدم -->
+                <div class="feature-text">
+                    Own your account, or join an existing account, and keep everything you love about this profile
+                </div>
+            </div>
+
+            <!-- Feature 3 -->
+            <div class="feature-item">
+                <i class="fa-regular fa-copy feature-icon"></i> <!-- أيقونة نسخ/نسخة احتياطية -->
+                <div class="feature-text">
+                    We'll leave a backup copy of this profile on the original account
+                </div>
+            </div>
+            
+            <span class="footnote">*Saved games will not be included in the backup copy.</span>
+        </div>
+
+    </main>

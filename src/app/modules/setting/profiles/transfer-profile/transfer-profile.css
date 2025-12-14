@@ -1,0 +1,167 @@
+  * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            background-color: #fff;
+            color: #333;
+            line-height: 1.2;
+        }
+
+        /* --- Header / الشريط العلوي --- */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 3%;
+            height: 90px;
+            border-bottom: 1px solid #e6e6e6;
+        }
+
+        .logo {
+            color: #e50914; /* أحمر نتفليكس */
+            font-size: 40px; /* حجم كبير كما في الصورة */
+            font-weight: bold;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            text-decoration: none;
+        }
+
+        .sign-out {
+            color: #333;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 18px;
+        }
+
+        .sign-out:hover {
+            text-decoration: underline;
+        }
+
+        /* --- Main Content / المحتوى الرئيسي --- */
+        main {
+            max-width: 500px; /* عرض ضيق للمحتوى المركزي */
+            margin: 0 auto;
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 32px;
+            font-weight: 500;
+            margin-bottom: 30px;
+            color: #333;
+        }
+
+        /* Profile Info */
+        .profile-info {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .profile-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 4px;
+            /* صورة زرقاء بسيطة تحاكي الأفاتار */
+            background-color: #0080ff; 
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .profile-avatar i {
+            color: white;
+            font-size: 24px;
+        }
+
+        .profile-name {
+            font-size: 18px;
+            font-weight: 700;
+            color: #333;
+        }
+
+        .transfer-link {
+            display: block;
+            color: #0073e6;
+            text-decoration: none;
+            font-size: 16px;
+            margin-bottom: 30px;
+        }
+        .transfer-link:hover { text-decoration: underline; }
+
+        /* Buttons */
+        .start-btn {
+            background-color: #e50914;
+            color: white;
+            border: none;
+            border-radius: 2px;
+            padding: 15px 30px;
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+            width: 100%; /* عرض كامل */
+            margin-bottom: 20px;
+            box-shadow: 0 1px 1px rgba(0,0,0,0.2);
+        }
+
+        .start-btn:hover { background-color: #f6121d; }
+
+        .learn-more {
+            display: block;
+            color: #333; /* لون غامق وليس أزرق حسب الصورة */
+            font-weight: 700;
+            text-decoration: none;
+            font-size: 16px;
+            margin-bottom: 40px;
+        }
+        .learn-more:hover { text-decoration: underline; }
+
+        /* Features List */
+        .features-title {
+            font-size: 18px;
+            font-weight: 500;
+            margin-bottom: 20px;
+            text-align: left; /* محاذاة لليسار */
+            color: #333;
+        }
+
+        .features-list {
+            text-align: left;
+            list-style: none;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 20px;
+            margin-bottom: 25px;
+        }
+
+        .feature-icon {
+            color: #e50914; /* لون الأيقونات أحمر */
+            font-size: 24px;
+            min-width: 30px; /* لضمان عدم تحرك النص */
+            padding-top: 2px;
+        }
+
+        .feature-text {
+            font-size: 16px;
+            line-height: 1.4;
+            color: #555;
+        }
+
+        .footnote {
+            font-size: 14px;
+            color: #666;
+            font-style: italic;
+            text-align: left;
+            margin-top: -10px;
+            display: block;
+        }

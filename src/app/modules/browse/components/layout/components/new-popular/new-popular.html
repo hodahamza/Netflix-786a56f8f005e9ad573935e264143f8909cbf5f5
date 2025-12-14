@@ -1,0 +1,15 @@
+@if (showModal()) {
+    
+<app-media-modal (closeModal)="onCloseModal()"></app-media-modal>
+}
+<main>
+
+   <h4 class="ps-5">New On Netflix</h4>
+       <section>
+          @for (media of allMediaData(); track $index) {
+             <app-media-card class="myCard" [media]="media" (infoButtonClick)="onInfoBtnClicked(media)"></app-media-card>
+          }
+       </section>
+        <!-- <app-swipper [Genere_movies]="arrMovies" [showNavigation]="false"></app-swipper> -->
+     
+</main>

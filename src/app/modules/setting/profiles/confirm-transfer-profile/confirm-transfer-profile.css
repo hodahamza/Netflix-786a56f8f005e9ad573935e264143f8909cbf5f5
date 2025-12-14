@@ -1,0 +1,167 @@
+ * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            background-color: #fff;
+            color: #333;
+            line-height: 1.2;
+        }
+
+        /* --- Header --- */
+        header {
+            padding: 20px 3%;
+            height: 90px;
+            border-bottom: 1px solid #e6e6e6;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo {
+            color: #e50914;
+            font-size: 45px;
+            font-weight: bold;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            text-decoration: none;
+        }
+
+        /* --- Main Content --- */
+        main {
+            max-width: 500px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        /* Avatar Section */
+        .user-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .avatar {
+            width: 50px;
+            height: 50px;
+            background-color: #0080ff; /* الأزرق المميز */
+            border-radius: 4px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 10px;
+        }
+
+        .avatar i {
+            color: white;
+            font-size: 28px;
+        }
+
+        .username {
+            display: block;
+            font-weight: 700;
+            font-size: 16px;
+            color: #333;
+        }
+
+        /* Titles & Text */
+        h1 {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: #333;
+            line-height: 1.2;
+        }
+
+        .info-text {
+            font-size: 16px;
+            margin-bottom: 20px;
+            color: #333;
+            line-height: 1.4;
+        }
+
+        /* Form Area */
+        .form-label {
+            display: block;
+            font-weight: 600;
+            font-size: 16px;
+            margin-bottom: 15px;
+            margin-top: 30px;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+        }
+
+        .input-field {
+            width: 100%;
+            padding: 15px;
+            font-size: 16px;
+            border: 1px solid #8c8c8c;
+            border-radius: 2px;
+            background-color: #fff; /* خلفية بيضاء */
+            color: #000;
+        }
+        
+        /* جعل حقل الإيميل يبدو وكأنه مملوء مسبقاً كما في الصورة */
+        .input-field[value] {
+            font-weight: 500;
+        }
+
+        .input-field:focus {
+            border-color: #0071eb;
+            outline: none;
+        }
+
+        .reset-link {
+            display: inline-block;
+            color: #0073e6;
+            text-decoration: none;
+            font-size: 15px;
+            margin-bottom: 40px;
+            margin-top: 10px;
+        }
+        .reset-link:hover { text-decoration: underline; }
+
+        /* Buttons Container */
+        .buttons-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 20px;
+        }
+
+        .back-btn {
+            background: none;
+            border: none;
+            font-weight: 700;
+            font-size: 18px;
+            cursor: pointer;
+            padding: 10px 20px;
+            color: #333;
+            border: 1px solid #ccc; /* إضافة حدود خفيفة لزر العودة ليشبه الأزرار الثانوية */
+            border-radius: 2px;
+        }
+        
+        .back-btn:hover {
+            background-color: #f0f0f0;
+        }
+
+        .next-btn {
+            background-color: #e50914; /* أحمر باهت قليلاً كما في الصورة للأزرار غير النشطة أو الافتراضية */
+            color: white;
+            border: none;
+            border-radius: 2px;
+            padding: 12px 40px;
+            font-size: 18px;
+            font-weight: 500;
+            cursor: pointer;
+            box-shadow: 0 1px 1px rgba(0,0,0,0.2);
+            opacity: 0.5; /* جعلته باهتاً قليلاً لمحاكاة الحالة في الصورة */
+        }
+
+        .next-btn:hover { 
+            opacity: 1;
+            background-color: #f6121d; 
+        }

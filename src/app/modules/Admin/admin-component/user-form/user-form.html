@@ -1,0 +1,90 @@
+<div class="page-container">
+  <div class="page-header">
+    <h1>{{ isEditMode ? 'Edit User' : 'Add New User' }}</h1>
+    <button class="btn btn-secondary" routerLink="/admin/users">← Back to List</button>
+  </div>
+
+  <form [formGroup]="userForm" (ngSubmit)="onSubmit()" class="form-container">
+    <div class="form-section">
+      <h2 class="section-title">User Information</h2>
+
+      <div class="form-group">
+        <label for="email">Email *</label>
+        <input
+          type="email"
+          id="email"
+          formControlName="Email"
+          class="form-control"
+          placeholder="user@example.com"
+        />
+        <span
+          class="error"
+          *ngIf="userForm.get('Email')?.invalid && userForm.get('Email')?.touched"
+        >
+          Valid email is required
+        </span>
+      </div>
+
+      <div class="form-group" *ngIf="!isEditMode">
+        <label for="password">Password *</label>
+        <input
+          type="password"
+          id="password"
+          formControlName="Password"
+          class="form-control"
+          placeholder="Enter password"
+        />
+        <span
+          class="error"
+          *ngIf="userForm.get('Password')?.invalid && userForm.get('Password')?.touched"
+        >
+          Password is required
+        </span>
+      </div>
+
+      <div class="form-group">
+        <label for="fullName">Full Name *</label>
+        <input
+          type="text"
+          id="fullName"
+          formControlName="FullName"
+          class="form-control"
+          placeholder="Enter full name"
+        />
+        <span
+          class="error"
+          *ngIf="userForm.get('FullName')?.invalid && userForm.get('FullName')?.touched"
+        >
+          Full name is required
+        </span>
+      </div>
+
+      <div class="form-group">
+        <label for="role">Role *</label>
+        <select id="role" formControlName="Role" class="form-control">
+          <option value="">Select a role</option>
+          <option value="Admin">Admin</option>
+          <option value="User">User</option>
+        </select>
+        <span class="error" *ngIf="userForm.get('Role')?.invalid && userForm.get('Role')?.touched">
+          Role is required
+        </span>
+      </div>
+
+      <div class="form-group checkbox-group" *ngIf="!isEditMode">
+        <label>
+          <input type="checkbox" formControlName="IsBlocked" />
+          <span>Block this user</span>
+        </label>
+      </div>
+    </div>
+
+    <div class="form-actions">
+      <button type="button" class="btn btn-secondary" routerLink="/admin/users">Cancel</button>
+      <button type="submit" class="btn btn-primary" [disabled]="userForm.invalid || loading">
+        <span *ngIf="!loading">{{ isEditMode ? 'Update User' : 'Create User' }}</span>
+        <span *ngIf="loading">Saving...</span>
+      </button>
+    </div>
+  </form>
+</div>

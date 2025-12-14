@@ -1,0 +1,67 @@
+<div class="swapper" [class.no-navigation-needed]="!showNavigation">
+  <h3 class="swapper-header ps-1">{{swapperHeader}}</h3>
+  <swiper-container
+   class="mySwiper"
+  slides-per-view="6"
+  space-between="5"
+  navigation="true"
+  watch-slides-progress="true"
+  allow-touch-move="true"
+  slides-per-group="5"
+  loop="false"
+  centered-slides="true"
+  centered-slides-bounds="true"
+  breakpoints='{
+    "320": { "slidesPerView": 2.15, "spaceBetween": 10, "slidesPerGroup": 2, "centeredSlides": true, "centeredSlidesBounds": true },
+    "640": { "slidesPerView": 3.15, "spaceBetween": 15, "slidesPerGroup": 3, "centeredSlides": true, "centeredSlidesBounds": true },
+    "1024": { "slidesPerView": 5, "spaceBetween": 6, "slidesPerGroup": 6, "centeredSlides": true, "centeredSlidesBounds": true }
+  }'
+  
+  >
+    @for (media of Genere_movies(); track $index) {
+      <swiper-slide>
+        <div class="media-card" 
+             (mouseenter)="onCardHover($index, true)" 
+             (mouseleave)="onCardHover($index, false)">
+          <div class="card-body">
+            @if (!isCardHovering($index)) {
+              <img [src]="media.PosterUrl" [alt]="media.Title" class="card-image" />
+            }
+            @if (isCardHovering($index)) {
+              <video 
+                #videoPlayer
+                src="https://www.w3schools.com/html/mov_bbb.mp4" 
+                class="card-video" 
+                (ended)="onVideoEnded($index)"
+                [muted]='muted' 
+                loop
+                preload="metadata"
+                autoplay>
+              </video>
+            }
+          </div>
+
+          <div class="card-footer ">
+            <div class="cradBtns d-flex justify-content-between">
+              <div class="leftBtns d-flex gap-2">
+                <app-play-btn [btnClass]="'small'" class="playBtn" [media]="media"></app-play-btn>
+                <app-add-to-list-btn class="addToList"  [media]="media"></app-add-to-list-btn> 
+              </div>
+              <app-info-btn [btnClass]="'small'"  [media]="media"></app-info-btn> 
+            </div>
+            <div class="movie-meta">
+              <span class="rating-badge">{{media.AgeRating}} +</span> 
+              <span class="duration">{{120}}min</span>
+              <span class="quality-badge">HD</span>
+            </div>
+            <div class="movie-tags d-flex gap-2 align-items-center flex-wrap">
+              @for (genre of media.GenresNames; track $index) {
+                <span>{{genre.Name}}</span>
+              }
+            </div> 
+          </div>
+        </div>
+      </swiper-slide>
+    }
+  </swiper-container>
+</div>

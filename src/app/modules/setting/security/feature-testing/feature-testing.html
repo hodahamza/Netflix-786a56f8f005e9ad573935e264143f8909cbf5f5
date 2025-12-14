@@ -1,0 +1,31 @@
+<app-navbar />
+<main>
+  <div class="container">
+    <h1>Test participation</h1>
+
+    <div class="settings-box">
+      <div class="settings-text">
+        <span class="setting-title">Include me in tests and previews</span>
+        <span class="setting-desc"
+          >Turn this off to be shifted to the standard experience now.</span
+        >
+      </div>
+
+      <div class="toggle-wrapper">
+        <span>ON</span>
+        <label class="switch">
+          <input type="checkbox" checked />
+          <span class="slider"></span>
+        </label>
+      </div>
+    </div>
+
+    <p class="info-paragraph">
+      Participate in tests to help improve the Netflix experience and see potential changes before
+      they are available to all members (the setting does not apply to tests regarding security,
+      anti-fraud, or enforcement of the Netflix Terms of Use).
+    </p>
+
+    <button class="done-btn" routerLink="/settings/security">Done</button>
+  </div>
+</main>

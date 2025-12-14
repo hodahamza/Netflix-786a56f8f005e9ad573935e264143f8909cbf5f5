@@ -1,0 +1,48 @@
+<div class="page-container">
+  <header class="page-header">
+    <h1 class="page-title">⭐ Cast</h1>
+    <div class="header-actions">
+      <button class="btn-primary" (click)="addCast()">＋ Add Cast</button>
+    </div>
+  </header>
+
+  <div *ngIf="loading" class="loading"><span class="spinner"></span> Loading cast...</div>
+
+  <div *ngIf="error" class="error-banner">{{ error }}</div>
+
+  <div *ngIf="!loading && !error" class="cast-grid">
+    <div class="cast-card" *ngFor="let c of cast">
+      <div class="photo-wrapper">
+        <img [src]="c.PhotoUrl || 'assets/profile-icon.png'" [alt]="c.Name" />
+      </div>
+
+      <div class="cast-info">
+        <div *ngIf="editModeId !== getId(c)" class="cast-name">{{ c.Name }}</div>
+        <div *ngIf="editModeId === getId(c)">
+          <input [(ngModel)]="editName" class="form-control" placeholder="Name..." />
+        </div>
+
+        <div class="cast-meta" *ngIf="editModeId === getId(c)">
+          <input [(ngModel)]="editPhoto" class="form-control" placeholder="Photo URL..." />
+        </div>
+      </div>
+
+      <div class="cast-actions">
+        <button *ngIf="editModeId !== getId(c)" class="btn-outline btn-sm" (click)="startEdit(c)">
+          Edit
+        </button>
+        <button
+          *ngIf="editModeId === getId(c)"
+          class="btn-primary btn-sm"
+          (click)="saveEdit(getId(c))"
+        >
+          Save
+        </button>
+        <button *ngIf="editModeId === getId(c)" class="btn-outline btn-sm" (click)="cancelEdit()">
+          Cancel
+        </button>
+        <button class="btn-danger btn-sm" (click)="deleteCast(getId(c))">Delete</button>
+      </div>
+    </div>
+  </div>
+</div>

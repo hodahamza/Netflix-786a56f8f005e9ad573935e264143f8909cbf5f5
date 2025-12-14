@@ -1,0 +1,157 @@
+.movie-card {
+  max-width: 400px;
+  height: 100%; 
+  display: flex;
+  flex-direction: column; 
+  background-color: #1a2332;
+  border: none;
+  border-radius: 8px;
+  overflow: hidden;
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+.card-img-wrapper {
+  overflow: hidden;
+  height: 150px;
+}
+
+.card-img-wrapper img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+ 
+}
+
+
+.overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(to bottom, rgba(0,0,0,0) 50%, rgba(26, 35, 50, 0.9) 100%);
+}
+
+.duration-badge{
+  position: absolute;
+  top: 5%;
+  right: 5%;
+  background-color: rgba(255, 255, 255, 0.0);
+ 
+  font-weight: 400;
+  font-size: 17px;
+}
+.play-btn{
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50% ,-50%);
+    /* width: 50px;
+    height: 50px;
+    border-radius: 50%; */
+    /* border:2px solid rgba(255, 255, 255, 0.7);  */
+    opacity: 0;
+    transition: 0.2s all ease-in;
+
+/* background-color: rgba(255, 255, 255, 0.15); */
+}
+.movie-card:hover .play-btn{
+ opacity: 1;
+}
+.fromParent i {
+  color: #fff;
+  font-size: 25px !important;
+}
+.card-body {
+ 
+    background-color: rgb(47, 47, 47);
+  padding: 20px;
+  flex: 1; 
+  display: flex;
+  flex-direction: column;
+}
+
+
+.quality-badge {
+  background-color: rgba(255, 255, 255, 0.2);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  padding: 0px 12px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.year-text {
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 14px;
+}
+
+.btn-add {
+  background: transparent;
+  border: 2px solid rgba(255, 255, 255, 0.5);
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  transition: all 0.3s ease;
+}
+
+.btn-add:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+  border-color: #fff;
+}
+
+.description {
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 14px;
+  line-height: 1.6;
+  margin-bottom: 0;
+}
+
+:host {
+  display: block;
+  height: 100%; /* ده المفتاح السحري! */
+}
+
+
+
+
+
+.description {
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 14px;
+  line-height: 1.6;
+  margin-bottom: 0;
+  flex: 1; /* عشان يملا المساحة المتبقية */
+}
+
+/*  */
+
+.small:hover{
+    background: rgb(77, 79, 82 ,0.7);
+}
+.small button {
+
+  font-size: 18px;
+}
+
+.fromParent .mybtn{
+   display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background-color: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+   transition: background-color 0.2s ease;
+   cursor: pointer;
+}
+
+.fromParent .mybtn .fa-play {
+  font-size: 24px;
+  
+}

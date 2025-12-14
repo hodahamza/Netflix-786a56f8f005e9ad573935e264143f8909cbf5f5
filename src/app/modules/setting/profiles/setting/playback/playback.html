@@ -1,0 +1,101 @@
+<header>
+  <a href="#" class="logo">NETFLIX</a>
+  <div class="user-menu">
+    <div class="avatar-small">
+      <i class="fa-regular fa-face-smile"></i>
+    </div>
+    <i class="fa-solid fa-caret-down caret"></i>
+  </div>
+</header>
+
+<main>
+  <div class="container">
+    <!-- Title & User Icon -->
+    <div style="margin-bottom: 20px">
+      <h1>Playback Settings</h1>
+    </div>
+
+    <!-- Autoplay Controls -->
+    <div class="section-header">Autoplay controls for agrh826</div>
+
+    <div class="checkbox-group">
+      <div class="checkbox-item">
+        <div class="custom-checkbox">
+          <input type="checkbox" checked />
+          <i class="fa-solid fa-check"></i>
+        </div>
+        <span class="label-text">Autoplay next episode in a series on all devices.</span>
+      </div>
+
+      <div class="checkbox-item">
+        <div class="custom-checkbox">
+          <input type="checkbox" checked />
+          <i class="fa-solid fa-check"></i>
+        </div>
+        <span class="label-text">Autoplay previews while browsing on all devices.</span>
+      </div>
+    </div>
+
+    <!-- Data Usage Section -->
+    <div class="section-header">Data usage per screen</div>
+
+    <div class="radio-group">
+      <!-- Option 1: Auto -->
+      <div class="radio-item">
+        <label class="custom-radio">
+          <input type="radio" name="data-usage" checked />
+          <div class="radio-dot"></div>
+        </label>
+        <div class="radio-content">
+          <span class="radio-label">Auto</span>
+          <span class="radio-desc">Default video and audio quality, and data usage</span>
+        </div>
+      </div>
+
+      <!-- Option 2: Low -->
+      <div class="radio-item">
+        <label class="custom-radio">
+          <input type="radio" name="data-usage" />
+          <div class="radio-dot"></div>
+        </label>
+        <div class="radio-content">
+          <span class="radio-label">Low</span>
+          <span class="radio-desc">Basic video and audio quality, up to 0.3 GB per hour</span>
+        </div>
+      </div>
+
+      <!-- Option 3: Medium -->
+      <div class="radio-item">
+        <label class="custom-radio">
+          <input type="radio" name="data-usage" />
+          <div class="radio-dot"></div>
+        </label>
+        <div class="radio-content">
+          <span class="radio-label">Medium</span>
+          <span class="radio-desc">Standard video and audio quality, up to 0.7 GB per hour</span>
+        </div>
+      </div>
+
+      <!-- Option 4: High -->
+      <div class="radio-item">
+        <label class="custom-radio">
+          <input type="radio" name="data-usage" />
+          <div class="radio-dot"></div>
+        </label>
+        <div class="radio-content">
+          <span class="radio-label">High</span>
+          <span class="radio-desc"
+            >Best video and audio quality, up to 3 GB per hour for HD, 7 GB per hour for Ultra
+            HD</span
+          >
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer Buttons -->
+    <div class="button-group">
+      <button class="btn btn-save" routerLink="/profile-settings">Save</button>
+      <button class="btn btn-cancel" routerLink="/profile-settings">Cancel</button>
+    </div>
+  </div>
+</main>

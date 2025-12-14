@@ -1,0 +1,39 @@
+<div class="toastt-container" *ngIf="toaster.toast() as toast">
+  <div
+    class="toastt"
+    [class.success]="toast.type === 'success'"
+    [class.error]="toast.type === 'error'"
+  >
+    <span class="icon">
+      <svg
+        *ngIf="toast.type === 'success'"
+        xmlns="http://www.w3.org/2000/svg"
+        viewBox="0 0 24 24"
+        width="20"
+        height="20"
+        fill="none"
+        stroke="white"
+        stroke-width="2"
+      >
+        <circle cx="12" cy="12" r="10" />
+        <path d="M9 12l2 2 4-4" />
+      </svg>
+
+      <svg
+        *ngIf="toast.type === 'error'"
+        xmlns="http://www.w3.org/2000/svg"
+        viewBox="0 0 24 24"
+        width="20"
+        height="20"
+        fill="none"
+        stroke="white"
+        stroke-width="2"
+      >
+        <circle cx="12" cy="12" r="10" />
+        <line x1="15" y1="9" x2="9" y2="15" />
+        <line x1="9" y1="9" x2="15" y2="15" />
+      </svg>
+    </span>
+    {{ toast.message }}
+  </div>
+</div>

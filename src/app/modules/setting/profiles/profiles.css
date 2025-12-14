@@ -1,0 +1,394 @@
+/* == Main Content == */
+main {
+  flex: 1;
+  padding: 2rem;
+  background-color: #fff;
+  /* Changed to white as per snippet */
+}
+
+.content-wrapper {
+  max-width: 56rem;
+  /* max-w-4xl */
+}
+
+h1.page-title {
+  font-size: 2rem;
+  /* 3xl */
+  font-weight: bold;
+  color: #111827;
+  margin-bottom: 0.5rem;
+}
+
+p.section-subtitle {
+  color: #4b5563;
+  /* gray-600 */
+  margin-bottom: 2rem;
+}
+
+h2.section-header {
+  font-size: 1.125rem;
+  /* lg */
+  font-weight: 500;
+  color: #111827;
+  margin-bottom: 1rem;
+}
+
+/* == Card Groups (Bordered Containers) == */
+.card-group {
+  border: 1px solid #e5e7eb;
+  border-radius: 0.5rem;
+  margin-bottom: 2rem;
+  overflow: hidden;
+  /* For border radius on child items */
+}
+
+.card-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.5rem;
+  background-color: #fff;
+  border-bottom: 1px solid #e5e7eb;
+  width: 100%;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.card-row.last-row {
+  border-bottom: 1px solid transparent;
+}
+.addBtn{
+  background-color: rgb(217 217 217)
+}
+.card-row:hover {
+  background-color: #f9fafb;
+  /* gray-50 */
+}
+
+.row-left {
+  display: flex;
+  /* align-items: center; */
+}
+
+/* Icons in large circles */
+.icon-circle {
+  width: 3rem;
+  height: 3rem;
+  background-color: #f3f4f6;
+  /* gray-100 */
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 1rem;
+  color: #4b5563;
+  font-size: 1.25rem;
+}
+
+.row-text h3 {
+  font-weight: 500;
+  color: #111827;
+  margin-bottom: 0.1rem;
+}
+
+.row-text p {
+  font-size: 0.875rem;
+  /* sm */
+  color: #4b5563;
+}
+
+/* == Profile Specifics == */
+.profile-avatar {
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 0.25rem;
+  /* rounded */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 1rem;
+  color: white;
+  font-size: 0.875rem;
+}
+
+/* Avatar Colors */
+.bg-blue {
+  background-color: #3b82f6;
+}
+
+.bg-yellow {
+  background-color: #eab308;
+}
+
+.bg-red {
+  background-color: #ef4444;
+}
+
+.bg-gray {
+  background-color: #374151;
+}
+
+.bg-green {
+  background-color: #22c55e;
+}
+
+.profile-name {
+  font-weight: 500;
+  color: #111827;
+}
+
+.your-profile-badge {
+  font-size: 0.875rem;
+  color: #2563eb;
+  margin-right: 0.5rem;
+  font-weight: normal;
+}
+
+.chevron-icon {
+  color: #9ca3af;
+  font-size: 1.1rem;
+}
+.modall-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 1rem;
+}
+
+.modall-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.6);
+}
+
+.modall-content {
+  position: relative;
+  background: white;
+  border-radius: 8px;
+  width: 100%;
+  max-width: 700px;
+  z-index: 1001;
+}
+
+.close-btn {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  background: transparent;
+  border: none;
+  padding: 0.5rem;
+  cursor: pointer;
+  border-radius: 50%;
+  transition: background-color 0.2s;
+}
+
+.close-btn:hover {
+  background-color: #f3f4f6;
+}
+
+.modall-body {
+  padding: 3rem;
+}
+
+.modall-header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.modall-header h1 {
+  font-size: 3rem;
+  font-weight: bold;
+  margin: 0 0 1rem 0;
+}
+
+.modall-header p {
+  font-size: 1.125rem;
+  color: #6b7280;
+  margin: 0;
+}
+
+.profile-section {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+  padding-bottom: 2rem;
+  border-bottom: 1px solid #d1d5db;
+}
+
+.avatar {
+  width: 6rem;
+  height: 6rem;
+  background-color: #10b981;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.avatar svg {
+  width: 4rem;
+  height: 4rem;
+}
+
+.name-input {
+  flex: 1;
+  padding: 1rem;
+  font-size: 1.25rem;
+  border: 2px solid #d1d5db;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.name-input:focus {
+  border-color: #9ca3af;
+}
+
+.kids-profile-section {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 2rem;
+}
+
+.kids-profile-info h3 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin: 0 0 0.25rem 0;
+}
+
+.kids-profile-info p {
+  font-size: 1rem;
+  color: #6b7280;
+  margin: 0;
+}
+
+.toggle-btn {
+  position: relative;
+  width: 3.5rem;
+  height: 2rem;
+  background-color: #9ca3af;
+  border: none;
+  border-radius: 9999px;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+.toggle-btn.active {
+  background-color: #2563eb;
+}
+
+.toggle-slider {
+  position: absolute;
+  top: 0.25rem;
+  left: 0.25rem;
+  width: 1.5rem;
+  height: 1.5rem;
+  background-color: white;
+  border-radius: 50%;
+  transition: transform 0.3s;
+}
+
+.toggle-btn.active .toggle-slider {
+  transform: translateX(1.75rem);
+}
+
+.action-buttons {
+  display: flex;
+  gap: 1rem;
+  justify-content: flex-end;
+}
+
+.cancel-btn,
+.continue-btn {
+  padding: 0.75rem 2rem;
+  font-size: 1rem;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  border-radius: 4px;
+  transition: all 0.2s;
+}
+
+.cancel-btn {
+  background: transparent;
+  color: #374151;
+}
+
+.cancel-btn:hover {
+  color: #000;
+}
+
+.continue-btn {
+  background-color: #dc2626;
+  color: white;
+}
+
+.continue-btn:hover {
+  background-color: #b91c1c;
+}
+
+.reopen-container {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #111827;
+}
+
+.reopen-btn {
+  padding: 0.75rem 1.5rem;
+  background-color: #dc2626;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.reopen-btn:hover {
+  background-color: #b91c1c;
+}
+/* == Responsive == */
+@media (max-width: 768px) {
+  .layout-container {
+    flex-direction: column;
+  }
+
+  nav.sidebar {
+    width: 100%;
+    border-right: none;
+    border-bottom: 1px solid #e5e7eb;
+  }
+
+  main {
+    padding: 1.5rem;
+  }
+}
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    ul {
+      list-style: none;
+    }
+
+    button {
+      border: none;
+      background: none;
+      cursor: pointer;
+      font-family: inherit;
+    }

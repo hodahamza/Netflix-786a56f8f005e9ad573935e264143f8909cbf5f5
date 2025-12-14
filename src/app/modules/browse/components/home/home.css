@@ -1,0 +1,30 @@
+main{
+    background-color: rgb(20, 20, 20);
+    position: relative;
+     margin-bottom: -16px;
+}
+.media-wrapper{
+     box-shadow: 0 80px 24px rgba(0, 0, 0 ,0.6);
+}
+.Today-selection{
+    /* position: absolute;
+   bottom: -100px; */
+   margin-top: -50px;
+      background: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0) 0%,   /* شفاف في الأعلى */
+    rgb(20, 20, 20) 100%  /* أسود كامل في الأسفل */
+  );
+  
+
+}
+section:not(:first-of-type){
+  margin-block: 47px;
+}
+section:last-of-type{
+  margin-bottom: 0;
+}
+
+/* section:nth-of-type(3){
+    margin-top: 100px;
+} */

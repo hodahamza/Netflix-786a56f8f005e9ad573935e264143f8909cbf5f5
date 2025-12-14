@@ -1,0 +1,151 @@
+<main id="main" role="main">
+  <div class="content-wrapper">
+    <h1 class="page-title">Profiles</h1>
+    <p class="section-subtitle">Parental Controls and Permissions</p>
+
+    <!-- Action Group -->
+    <div class="card-group">
+      <!-- Parental Controls -->
+      <button class="card-row">
+        <div class="row-left">
+          <div class="icon-circle">
+            <i class="fa-solid fa-user-lock"></i>
+          </div>
+          <div class="row-text text-left">
+            <h5>Adjust parental controls</h5>
+            <p>Set maturity ratings, block titles</p>
+          </div>
+        </div>
+        <i class="fa-solid fa-chevron-right chevron-icon"></i>
+      </button>
+
+      <!-- Transfer Profile -->
+      <button class="card-row">
+        <div class="row-left">
+          <div class="icon-circle">
+            <i class="fa-solid fa-share-from-square"></i>
+          </div>
+          <div class="" (click)="OnTransferProfile()">
+            <h5 class="w-100 p-0 m-0">Transfer a profile</h5>
+            <p>Copy a profile to another account</p>
+          </div>
+        </div>
+        <i class="fa-solid fa-chevron-right chevron-icon"></i>
+      </button>
+    </div>
+
+    <h2 class="section-header">Profile Settings</h2>
+    <div class="card-group">
+      @for (p of allPorfiles(); track p.Id; let i = $first; let l = $last) {
+        <button class="card-row" [class.last-row]="l" (click)="openSetting(p.Id, i)">
+          <div class="row-left d-flex align-items-center">
+            <div class="profile-avatar bg-blue">
+              <img class="w-100" [src]="getProfileImage(p.ProfileName)" alt="" />
+            </div>
+            <span class="profile-name">{{ p.ProfileName }}</span>
+          </div>
+          <div style="display: flex; align-items: center">
+            @if (p.Id === userProfileId) {
+              <span class="your-profile-badge">Your Profile</span>
+            }
+            <i class="fa-solid fa-chevron-right chevron-icon"></i>
+          </div>
+        </button>
+      }
+
+      <div class="px-2 py-3 w-100">
+        <button (click)="onAddProfileClicked()" class="btn addBtn px-3 py-3 w-100">
+          Add profile
+        </button>
+      </div>
+    </div>
+  </div>
+</main>
+
+@if (isOpen()) {
+  <div class="modall-container">
+    <div class="modall-overlay" (click)="closeModal()"></div>
+    
+    <div class="modall-content">
+      <!-- Close Button -->
+      <button class="close-btn" (click)="closeModal()">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+
+      <!-- Modal Body -->
+      <div class="modall-body">
+        <!-- Header -->
+        <div class="modall-header">
+          <h1>Add a profile</h1>
+          <p>Add a profile for another person watching Netflix.</p>
+        </div>
+
+        <!-- Avatar and Name Input -->
+        <div class="profile-section">
+          <div class="avatar">
+            <img class="w-100" [src]="getProfileImage(newProfileName() || 'Default')" alt="" srcset="">
+          </div>
+
+          <input
+            type="text"
+            placeholder="Name"
+            [ngModel]="newProfileName()"
+            (ngModelChange)="newProfileName.set($event)"
+            class="name-input"
+            maxlength="20"
+            [disabled]="isLoading()"
+          />
+        </div>
+
+        <!-- Error Message -->
+        @if (error()) {
+          <div class="error-message" style="color: #e50914; margin: 10px 0; text-align: center;">
+            {{ error() }}
+          </div>
+        }
+
+        <!-- Kids Profile Toggle -->
+        <!-- <div class="kids-profile-section">
+          <div class="kids-profile-info">
+            <h3>Kids Profile</h3>
+            <p>Only see kid-friendly TV shows and movies</p>
+          </div>
+          
+          <button 
+            class="toggle-btn" 
+            [class.active]="isKidsProfile()"
+            (click)="toggleKidsProfile()"
+            [disabled]="isLoading()"
+          >
+            <div class="toggle-slider"></div>
+          </button>
+        </div> -->
+
+        <!-- Action Buttons -->
+        <div class="action-buttons">
+          <button 
+            class="cancel-btn" 
+            (click)="onCancel()"
+            [disabled]="isLoading()"
+          >
+            Cancel
+          </button>
+          <button 
+            class="continue-btn" 
+            (click)="createProfile()"
+            [disabled]="isLoading()"
+          >
+            @if (isLoading()) {
+              <span>Creating...</span>
+            } @else {
+              <span>Continue</span>
+            }
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+}

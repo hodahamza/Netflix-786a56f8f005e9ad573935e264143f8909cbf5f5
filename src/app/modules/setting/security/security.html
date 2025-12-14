@@ -1,0 +1,114 @@
+<div class="layout-container">
+  <!-- Main Content -->
+  <main id="main" role="main">
+    <div class="content-wrapper">
+      <h1 class="page-title">Security</h1>
+      <p class="section-subtitle">Account Details</p>
+
+      <!-- Group 1: Account Credentials -->
+      <div class="settings-group">
+        <div class="settings-list">
+          <!-- Password -->
+          <div class="settings-item" routerLink="/update-password">
+            <div class="item-left">
+              <div class="item-icon">
+                <i class="fa-solid fa-lock"></i>
+              </div>
+              <span class="item-title">Password</span>
+            </div>
+            <i class="fa-solid fa-chevron-right arrow-icon"></i>
+          </div>
+
+          <!-- Email -->
+          <div class="settings-item">
+            <div class="item-left">
+              <div class="item-icon">
+                <i class="fa-regular fa-envelope"></i>
+              </div>
+              <div class="item-details">
+                <div class="item-title">Email</div>
+                <div class="item-subtext">{{ email }}</div>
+                <!-- <div class="needs-verification">
+                  <i class="fa-solid fa-circle-exclamation"></i>
+                  Needs verification
+                </div> -->
+              </div>
+            </div>
+            <i class="fa-solid fa-chevron-right arrow-icon"></i>
+          </div>
+
+          <!-- Mobile Phone -->
+          <div class="settings-item">
+            <div class="item-left">
+              <div class="item-icon">
+                <i class="fa-solid fa-mobile-screen"></i>
+              </div>
+              <div class="item-details">
+                <div class="item-title">Mobile phone</div>
+                <div class="item-subtext">056 364 0738</div>
+              </div>
+            </div>
+            <i class="fa-solid fa-chevron-right arrow-icon"></i>
+          </div>
+        </div>
+      </div>
+
+      <p class="section-subtitle" style="margin-bottom: 1.5rem">Access and Privacy</p>
+
+      <!-- Group 2: Access & Privacy -->
+      <div class="settings-group">
+        <div class="settings-list">
+          <!-- Profile Transfer -->
+          <div class="settings-item">
+            <div class="item-left">
+              <div class="item-icon">
+                <i class="fa-solid fa-people-arrows"></i>
+              </div>
+              <div class="item-details">
+                <div class="item-title">Profile Transfer</div>
+                <div class="item-subtext gray">On</div>
+              </div>
+            </div>
+            <div style="display: flex; align-items: center">
+              <span class="badge-new">New</span>
+              <i class="fa-solid fa-chevron-right arrow-icon"></i>
+            </div>
+          </div>
+
+          <!-- Personal Info Access -->
+          <div class="settings-item" routerLink="/personal-info">
+            <div class="item-left">
+              <div class="item-icon">
+                <i class="fa-regular fa-file-lines"></i>
+              </div>
+              <div class="item-details">
+                <div class="item-title">Personal info access</div>
+                <div class="item-subtext">Request a copy of your personal info</div>
+              </div>
+            </div>
+            <i class="fa-solid fa-chevron-right arrow-icon"></i>
+          </div>
+
+          <!-- Feature Testing -->
+          <div class="settings-item" routerLink="/feature-testing">
+            <div class="item-left">
+              <div class="item-icon">
+                <i class="fa-solid fa-flask"></i>
+              </div>
+              <div class="item-details">
+                <div class="item-title">Feature testing</div>
+                <div class="item-subtext gray">On</div>
+              </div>
+            </div>
+            <i class="fa-solid fa-chevron-right arrow-icon"></i>
+          </div>
+        </div>
+      </div>
+
+      <!-- Delete Account -->
+      <div class="delete-container">
+        <button class="delete-btn">Delete Account</button>
+      </div>
+    </div>
+  </main>
+</div>

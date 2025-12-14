@@ -1,0 +1,94 @@
+<app-navbar></app-navbar>
+
+<main>
+  <!-- Back Arrow & Title -->
+  <div class="page-header">
+    <a routerLink="/settings/membership" class="back-arrow"
+      ><i class="fa-solid fa-arrow-left"></i
+    ></a>
+    <h1>Payment History</h1>
+  </div>
+
+  <!-- Monthly Payment Section -->
+  <div class="section-label">Your Monthly Payment</div>
+  <div class="payment-box">
+    <div class="gradient-line"></div>
+    <div class="box-content">
+      <div>
+        <span class="plan-name">Premium plan</span>
+        <span class="billing-date"
+          >Your next billing date is <strong>December 26, 2025</strong>.</span
+        >
+      </div>
+      <!-- السعر المعدل هنا -->
+      <div class="current-price">EGP 250</div>
+    </div>
+  </div>
+
+  <!-- Table Section -->
+  <div class="table-header">
+    <span class="table-title">Payment History</span>
+    <i class="fa-regular fa-circle-question info-icon"></i>
+  </div>
+
+  <table class="history-table">
+    <thead>
+      <tr>
+        <th class="col-date">Date</th>
+        <th class="col-desc">Description</th>
+        <th class="col-method">Payment Method</th>
+        <th class="col-invoice">Invoice</th>
+        <th class="col-total">Total</th>
+      </tr>
+    </thead>
+    <tbody>
+      <!-- Row 1 -->
+      <tr>
+        <td>11/26/2025</td>
+        <td>Membership for 11/26/2025–12/25/2025</td>
+        <td>
+          <div class="payment-method-cell">
+            <i class="fa-brands fa-cc-visa pm-icon" style="color: #1a1f71"></i>
+            <div class="pm-details">
+              <span class="dots">••••</span>
+              <span>0738</span>
+            </div>
+          </div>
+        </td>
+        <td>
+          <a href="#" class="invoice-link"> <i class="fa-regular fa-eye"></i> View </a>
+        </td>
+        <td>
+          <!-- السعر المعدل -->
+          <span class="price-total">EGP 250</span>
+          <span class="price-vat">EGP 219.30 (+EGP 30.70 VAT)</span>
+        </td>
+      </tr>
+
+      <!-- Row 2 -->
+      <tr>
+        <td>10/26/2025</td>
+        <td>Membership for 10/26/2025–11/25/2025</td>
+        <td>
+          <div class="payment-method-cell">
+            <i class="fa-brands fa-cc-visa pm-icon" style="color: #1a1f71"></i>
+            <div class="pm-details">
+              <span class="dots">••••</span>
+              <span>0738</span>
+            </div>
+          </div>
+        </td>
+        <td>
+          <a href="#" class="invoice-link"> <i class="fa-regular fa-eye"></i> View </a>
+        </td>
+        <td>
+          <!-- السعر المعدل -->
+          <span class="price-total">EGP 250</span>
+          <span class="price-vat">EGP 219.30 (+EGP 30.70 VAT)</span>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="footer-note">We only show up to 1 year of billing history</div>
+</main>

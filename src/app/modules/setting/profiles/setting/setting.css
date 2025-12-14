@@ -1,0 +1,375 @@
+/* إعدادات الخطوط والأساسيات */
+@import url('https://fonts.googleapis.com/css2?family=Helvetica+Neue:wght@300;400;500;700&display=swap');
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  background-color: #fff;
+  color: #333;
+  line-height: 1.2;
+}
+
+/* --- Header --- */
+header {
+  background-color: #fff;
+  height: 70px;
+  padding: 0 4%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  color: #e50914;
+  font-size: 30px;
+  font-weight: bold;
+  text-decoration: none;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* --- Main Content --- */
+main {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.back-link {
+  display: inline-block;
+  font-size: 24px;
+  color: #333;
+  text-decoration: none;
+}
+
+h1 {
+  font-size: 32px;
+  font-weight: 700;
+  margin-bottom: 30px;
+  color: #333;
+  text-align: center;
+}
+
+/* Profile Card Group */
+.card-group {
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  margin-bottom: 30px;
+  overflow: hidden;
+  flex-direction: column;
+}
+
+.settings-item {
+  display: flex;
+  align-items: center;
+  padding: 20px;
+  cursor: pointer;
+  text-decoration: none;
+  color: inherit;
+  background-color: #fff;
+  transition: background 0.2s;
+}
+
+.settings-item:not(:last-child) {
+  border-bottom: 1px solid #e6e6e6;
+}
+
+.settings-item:hover {
+  background-color: #f9f9f9;
+}
+
+/* Icons */
+.item-icon-container {
+  width: 50px;
+  margin-right: 15px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.profile-avatar-large {
+  width: 50px;
+  height: 50px;
+  border-radius: 4px;
+  background-color: #0080ff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 28px;
+}
+
+.icon-symbol {
+  font-size: 24px;
+  color: #666;
+}
+
+/* Text Content */
+.item-content {
+  flex-grow: 1;
+}
+
+.item-title {
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 4px;
+  display: block;
+  color: #333;
+}
+
+.item-desc {
+  font-size: 14px;
+  color: #666;
+}
+
+.chevron {
+  font-size: 18px;
+  color: #ccc;
+}
+
+/* Preferences Section */
+.section-header {
+  font-size: 18px;
+  font-weight: 400;
+  margin-bottom: 15px;
+  color: #333;
+}
+
+/* Delete Button Area */
+.delete-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+  margin-top: 40px;
+  margin-bottom: 50px;
+}
+
+.delete-btn {
+  background-color: #fff;
+  border: 1px solid #ccc;
+  color: #737373;
+  padding: 12px 25px;
+  font-size: 16px;
+  font-weight: 700;
+  border-radius: 2px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  transition: all 0.4s ease-in-out;
+  justify-content: center;
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.05);
+}
+
+.delete-btn:hover {
+  background-color: #e7e7e7;
+  border-color: #bbb;
+}
+
+.delete-btn:disabled {
+  background-color: #fff;
+  border: 1px solid #e0e0e0;
+  color: #8a8a8a !important;
+  cursor: not-allowed !important;
+  box-shadow: none;
+  font-size: 16px;
+  font-weight: 700;
+  border-radius: 2px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  opacity: 0.7;
+}
+
+.delete-btn:disabled i {
+  color: #8a8a8a !important;
+}
+
+.delete-note {
+  font-size: 14px;
+  color: #e30d0d;
+}
+
+/* ==========================================
+   Modal Styles
+   ========================================== */
+
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.7);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+  animation: fadeIn 0.2s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.modal-container {
+  background-color: #fff;
+  border-radius: 8px;
+  width: 90%;
+  max-width: 500px;
+  padding: 40px 30px;
+  position: relative;
+  animation: slideUp 0.3s ease;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(30px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.close-btn {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  background: none;
+  border: none;
+  font-size: 24px;
+  cursor: pointer;
+  color: #333;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  transition: background 0.2s;
+}
+
+.close-btn:hover {
+  background-color: #f0f0f0;
+}
+
+.modal-title {
+  text-align: center;
+  font-size: 28px;
+  font-weight: 700;
+  margin-bottom: 30px;
+  color: #000;
+}
+
+.profile-display {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 25px;
+}
+
+.profile-avatar-modal {
+  width: 120px;
+  height: 120px;
+  border-radius: 8px;
+  overflow: hidden;
+  margin-bottom: 15px;
+}
+
+.profile-avatar-modal img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.profile-name {
+  font-size: 20px;
+  font-weight: 700;
+  color: #000;
+}
+
+.modal-text {
+  text-align: center;
+  font-size: 16px;
+  line-height: 1.5;
+  color: #333;
+  margin-bottom: 30px;
+  padding: 0 10px;
+}
+
+.modal-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.action-btn {
+  width: 100%;
+  padding: 14px 20px;
+  font-size: 16px;
+  font-weight: 700;
+  border-radius: 4px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.delete-confirm {
+  background-color: #fff;
+  color: #e50914;
+  border: 2px solid #e50914;
+}
+
+.delete-confirm:hover {
+  background-color: #e50914;
+  color: #fff;
+}
+
+.cancel-btn {
+  background-color: #e0e0e0;
+  color: #333;
+}
+
+.cancel-btn:hover {
+  background-color: #d0d0d0;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .modal-container {
+    padding: 30px 20px;
+  }
+
+  .modal-title {
+    font-size: 24px;
+  }
+
+  .profile-avatar-modal {
+    width: 100px;
+    height: 100px;
+  }
+
+  .profile-name {
+    font-size: 18px;
+  }
+
+  .modal-text {
+    font-size: 14px;
+  }
+}

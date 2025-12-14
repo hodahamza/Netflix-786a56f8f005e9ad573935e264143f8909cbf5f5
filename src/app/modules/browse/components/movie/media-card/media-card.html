@@ -1,0 +1,59 @@
+<div class="media-card" 
+     (mouseenter)="onCardHover(true)" 
+     (mouseleave)="onCardHover(false)">
+  <div class="card-body">
+    @if (!isHovering) {
+      <img [src]="media.PosterUrl" [alt]="media.Title" class="card-image" />
+    }
+    @if (isHovering) {
+      <video 
+        #videoPlayer
+        src="https://www.w3schools.com/html/mov_bbb.mp4" 
+        class="card-video" 
+        (ended)="onVideoEnded()"
+        [muted]="isMuted" 
+        loop
+        preload="metadata"
+        autoplay>
+      </video>
+    }
+  </div>
+
+  <div class="card-footer">
+    <div class="cradBtns d-flex justify-content-between">
+      <div class="leftBtns d-flex gap-2">
+        <app-play-btn 
+          [btnClass]="'small'" 
+          class="playBtn" 
+          
+          [media]="media"
+          >
+          
+        </app-play-btn>
+        <app-add-to-list-btn 
+          class="addToList" 
+          [media]="media"
+          (buttonClicked)="addToListClicked.emit(media.Id)">
+        </app-add-to-list-btn> 
+      </div>
+      <app-info-btn 
+        [btnClass]="'small'" 
+       
+        [media]="media"
+        >
+      </app-info-btn> 
+    </div>
+    <div class="movie-meta">
+      <span class="rating-badge">{{media.AgeRating}} +</span> 
+      <span class="duration">{{120}}min</span>
+      <span class="quality-badge">HD</span>
+    </div>
+    <div class="movie-tags d-flex gap-2 align-items-center">
+    
+      @for (genre of media.GenresNames; track $index) {
+        
+        <span>{{genre.Name}}</span>
+      }
+    </div> 
+  </div>
+</div>

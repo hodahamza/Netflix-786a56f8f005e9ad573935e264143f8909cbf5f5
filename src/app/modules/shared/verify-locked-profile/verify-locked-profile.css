@@ -1,0 +1,126 @@
+:host {
+  font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  background-color: #000;
+  color: #fff;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.close-btn {
+  position: absolute;
+  top: 30px;
+  right: 40px;
+  color: #fff;
+  font-size: 40px;
+  cursor: pointer;
+  text-decoration: none;
+  line-height: 1;
+}
+
+.container {
+  text-align: center;
+  max-width: 1000px;
+  padding: 20px;
+  animation: fadeIn 0.5s ease-out;
+}
+
+.status-text {
+  font-size: 18px;
+  color: #808080;
+  margin-bottom: 20px;
+  font-weight: 400;
+}
+
+/* h1 {
+  font-size: 46px;
+  font-weight: 700;
+  margin-bottom: 40px;
+  line-height: 1.1;
+} */
+
+.pin-wrapper {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  margin-bottom: 20px;
+}
+
+.pin-box {
+  width: 70px;
+  height: 70px;
+  background-color: transparent;
+  border: 2px solid #808080;
+  color: #fff;
+  font-size: 36px;
+  text-align: center;
+  border-radius: 2px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.pin-box:focus {
+  border-color: #fff;
+}
+
+.error-message {
+  color: #e50914;
+  font-size: 18px;
+  margin-top: 15px;
+  display: block;
+}
+.errMSG{
+  color: #e6b209;
+}
+h1{
+  font-size: 2.5vw;
+  margin-bottom: 20px;
+
+}
+.forgot-pin {
+  margin-top: 60px;
+  display: inline-block;
+  color: #fff;
+  text-decoration: none;
+  font-size: 20px;
+  font-weight: 400;
+  cursor: pointer;
+}
+
+.forgot-pin:hover {
+  text-decoration: underline;
+  color: #b3b3b3;
+}
+
+@keyframes fadeIn {
+  from { 
+    opacity: 0; 
+    transform: scale(0.95); 
+  }
+  to { 
+    opacity: 1; 
+    transform: scale(1); 
+  }
+}
+
+@media (max-width: 600px) {
+  h1 { 
+    font-size: 32px; 
+  }
+  .pin-box { 
+    width: 50px; 
+    height: 50px; 
+    font-size: 24px; 
+  }
+  .pin-wrapper {
+    gap: 10px;
+  }
+  .close-btn { 
+    top: 20px; 
+    right: 20px; 
+    font-size: 30px; 
+  }
+}

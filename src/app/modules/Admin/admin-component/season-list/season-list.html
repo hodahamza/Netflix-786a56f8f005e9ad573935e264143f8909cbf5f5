@@ -1,0 +1,56 @@
+<div class="page-container">
+  <div class="page-header">
+    <h1>Seasons</h1>
+    <div class="form-inline">
+      <button class="btn btn-primary" (click)="addSeason()">+ Add Season</button>
+    </div>
+  </div>
+
+  <div *ngIf="loading" class="loading-spinner-small">
+    <div class="spinner-small"></div>
+    <p>Loading seasons...</p>
+  </div>
+
+  <div *ngIf="error" class="error-message">
+    <p>{{ error }}</p>
+    <button class="btn btn-secondary" (click)="loadSeasons()">Retry</button>
+  </div>
+
+  <div *ngIf="!loading && !error" class="seasons-grid">
+    <div class="season-card" *ngFor="let s of seasons">
+      <div class="season-content" *ngIf="editModeSeasonId !== s.Id">
+        <div class="season-number">Season {{ s.SeasonNumber }}</div>
+      </div>
+
+      <div class="season-content edit" *ngIf="editModeSeasonId === s.Id">
+        <input
+          type="number"
+          [(ngModel)]="editSeasonNumber"
+          class="form-control"
+          min="1"
+          placeholder="Season #"
+        />
+      </div>
+
+      <div class="season-actions">
+        <ng-container *ngIf="editModeSeasonId !== s.Id">
+          <button class="btn btn-sm btn-secondary" (click)="manageEpisodes(s)">🎬 Episodes</button>
+        </ng-container>
+
+        <ng-container *ngIf="editModeSeasonId === s.Id">
+          <button class="btn btn-sm btn-primary" (click)="saveEdit(s.Id)">💾 Save</button>
+          <button class="btn btn-sm btn-secondary" (click)="cancelEdit()">✖ Cancel</button>
+        </ng-container>
+
+        <button class="btn btn-sm btn-delete" (click)="removeSeason(s.Id)">🗑 Delete</button>
+      </div>
+    </div>
+
+    <div *ngIf="seasons.length === 0" class="empty-state">
+      <div class="empty-icon">📺</div>
+      <h2>No Seasons Found</h2>
+      <p>Add your first season to this show.</p>
+      <button class="btn btn-primary" (click)="addSeason()">Add Season</button>
+    </div>
+  </div>
+</div>

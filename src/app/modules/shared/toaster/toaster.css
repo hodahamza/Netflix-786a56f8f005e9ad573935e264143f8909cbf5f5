@@ -1,0 +1,63 @@
+.toastt-container {
+  position: fixed;
+  top: 60px;
+  right: 24px;
+  z-index: 3000;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  pointer-events: none;
+}
+
+.toastt {
+  min-width: 280px;
+  max-width: 360px;
+  padding: 14px 22px;
+  border-radius: 10px;
+  background: rgba(25, 25, 25, 0.9);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: 0.3px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(10px);
+  animation: slideIn 0.4s ease, fadeOut 0.4s ease 3.5s forwards;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  pointer-events: auto;
+}
+
+.toastt.success {
+  border-left: 4px solid #46d369;
+  /* Netflix green for success */
+}
+
+.toastt.error {
+  border-left: 4px solid #e50914;
+  /* Netflix red for error */
+}
+
+.icon svg {
+  width: 24px;
+  height: 24px;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-15px) scale(0.98);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes fadeOut {
+  to {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+}

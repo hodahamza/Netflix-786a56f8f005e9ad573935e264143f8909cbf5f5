@@ -1,0 +1,145 @@
+<div class="tvshows-page">
+  <!-- Page Header -->
+  <header class="header-bar">
+    <div class="header-left">
+      <h1 class="page-title">TV Shows</h1>
+      <p class="subtitle">Manage your catalog of series and shows</p>
+    </div>
+    <div class="header-right">
+      <button class="btn btn-primary" (click)="addTvShow()">+ Add TV Show</button>
+    </div>
+  </header>
+
+  <!-- Search + Filter -->
+  <div class="toolbar">
+    <input
+      type="text"
+      class="search-input"
+      placeholder="Search by title..."
+      [(ngModel)]="searchTerm"
+      (input)="searchTvShows()"
+    />
+    <button class="btn btn-secondary" (click)="loadTvShows()">Refresh</button>
+  </div>
+
+  <!-- Loading State -->
+  <div *ngIf="loading" class="state loading">
+    <div class="spinner"></div>
+    <p>Loading TV shows...</p>
+  </div>
+
+  <!-- Error -->
+  <div *ngIf="error && !loading" class="error-state">
+    <div class="error-icon">
+      <svg
+        width="48"
+        height="48"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+      >
+        <circle cx="12" cy="12" r="10"></circle>
+        <line x1="12" y1="8" x2="12" y2="12"></line>
+        <line x1="12" y1="16" x2="12.01" y2="16"></line>
+      </svg>
+    </div>
+    <h3 class="error-title">Failed to Load TV Shows</h3>
+    <p class="error-message">{{ error }}</p>
+    <button class="btn-primary" (click)="loadTvShows()">
+      <svg
+        width="16"
+        height="16"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+      >
+        <polyline points="23 4 23 10 17 10"></polyline>
+        <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+      </svg>
+      Try Again
+    </button>
+  </div>
+
+  <!-- Shows Grid -->
+  <div *ngIf="!loading && !error && tvShows.length > 0" class="shows-grid">
+    <div class="show-card" *ngFor="let show of tvShows">
+      <div (click)="openSeasons(show.Id)">
+        <div class="card-image-container">
+          <img
+            [src]="show.PosterUrl || 'assets/placeholder.jpg'"
+            [alt]="show.Title"
+            class="card-image"
+            loading="lazy"
+          />
+          <div class="card-overlay">
+            <div class="card-overlay-content d-flex gap-2">
+              <button
+                class="overlay-btn overlay-btn-primary"
+                (click)="editTvShow(show.Id)"
+                title="Edit"
+              >
+                <svg
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+                  <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+                </svg>
+              </button>
+              <button
+                class="overlay-btn overlay-btn-danger"
+                (click)="deleteTvShow($event, show.Id)"
+                title="Delete"
+              >
+                <svg
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <polyline points="3 6 5 6 21 6"></polyline>
+                  <path
+                    d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"
+                  ></path>
+                </svg>
+              </button>
+            </div>
+          </div>
+          <!-- <div class="card-badges">
+            <span class="badge badge-featured" *ngIf="show.IsFeatured">⭐ Featured</span>
+          </div> -->
+        </div>
+
+        <div class="card-content">
+          <div class="card-header">
+            <h3 class="card-title">{{ show.Title }}</h3>
+            <!-- <span class="card-year">{{ show.ReleaseYear || '—' }}</span> -->
+          </div>
+          <p class="card-description">
+            {{
+              show.Description.length > 120
+                ? (show.Description | slice : 0 : 120) + '...'
+                : show.Description || 'No description'
+            }}
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Empty State -->
+  <div *ngIf="!loading && !error && tvShows.length === 0" class="empty-state">
+    <div class="empty-illustration">📺</div>
+    <h2 class="empty-title">No TV Shows Yet</h2>
+    <p class="empty-description">Start building your catalog by adding your first TV show.</p>
+    <button class="btn-primary btn-lg" (click)="addTvShow()">Add Your First TV Show</button>
+  </div>
+</div>

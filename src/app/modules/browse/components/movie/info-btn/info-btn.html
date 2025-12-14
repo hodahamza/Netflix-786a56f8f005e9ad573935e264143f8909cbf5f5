@@ -1,0 +1,10 @@
+<button class="more-info-btn" [class]="btnClass()" (click)="onclick($event)">
+  @if(btnClass()==='large'){
+    <i class="fa-solid fa-circle-info"></i>
+    <span class="fs-5">More Info</span>
+  }
+  @else if(btnClass()==='small'){
+    <i class="fa-solid fa-angle-down"></i>
+    <span class="tooltip-text">Episodes & info</span>
+  }
+</button>

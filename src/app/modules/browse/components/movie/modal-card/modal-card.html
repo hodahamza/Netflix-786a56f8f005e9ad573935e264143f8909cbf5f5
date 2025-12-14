@@ -1,0 +1,30 @@
+<div class="card movie-card">
+  <div class="card-img-wrapper position-relative">
+    <img [src]="movie()?.PosterUrl" class="card-img-top" alt="img">
+    <div class="overlay"></div>
+    <div class="duration-badge text-white">{{ movie()?.DurationMinutes }}</div>
+    <div class="play-btn d-flex justify-content-center align-items-center ">
+        <!-- <i class="fa-solid fa-play text-white fs-3"></i> -->
+    <app-play-btn class="fromParent" [btnClass]="'small'"  [media]="movie()"></app-play-btn>
+
+    </div>
+  </div>
+  
+  <div class="card-body">
+    <div class="d-flex align-items-center justify-content-between mb-3">
+     <div class="d-flex justify-content-between align-items-center gap-3">
+         <span class=" quality-badge">HD+</span>
+      <span class="year-text">{{ movie()?.ReleaseYear }}</span>
+     </div>
+    <div  >
+   
+          <!-- <button class="btn btn-add ">
+        <i class="fa-solid fa-plus text-white"></i>
+      </button> -->
+      <app-add-to-list-btn [media]="movie()"></app-add-to-list-btn>
+    </div>
+    </div>
+    
+    <p class="card-text description">{{ movie()?.Description! |truncatePipe:100}} </p>
+  </div>
+</div>

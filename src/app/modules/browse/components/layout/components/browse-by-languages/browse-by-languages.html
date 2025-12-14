@@ -1,0 +1,58 @@
+@if (showModal()) {
+  <app-media-modal (closeModal)="onCloseModal()"></app-media-modal>
+}
+
+
+<div class="aa">
+    <div class="header">
+    <div class="title">Browse by Languages</div>
+
+    <div class="controls">
+      <span class="label">Select Your Preferences</span>
+
+      <!-- Language Dropdown -->
+      <div class="dropdown">
+        <button class="dropdown-button" (click)="toggleDropdown('language', $event)">
+          {{ getSelectedLanguageLabel() }}
+        </button>
+        <div class="dropdown-content" [class.show]="openDropdown === 'language'">
+          @for (item of languageOptions; track item.value) {
+            <div class="dropdown-item" (click)="selectItem('language', item.label)">
+              {{ item.label }}
+            </div>
+          }
+        </div>
+      </div>
+
+      <span class="label">Sort by</span>
+
+      <!-- Sort By Dropdown -->
+      <div class="dropdown">
+        <button class="dropdown-button" (click)="toggleDropdown('sort', $event)">
+          {{ getSelectedSortLabel() }}
+        </button>
+        <div class="dropdown-content" [class.show]="openDropdown === 'sort'">
+          @for (item of sortOptions; track item.value) {
+            <div class="dropdown-item" (click)="selectItem('sort', item.label)">
+              {{ item.label }}
+            </div>
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section class="content py-5">
+    @for (media of allMediaData(); track media.Id) {
+      <app-media-card
+        [media]="media" class="mycard" (infoButtonClick)="onInfoBtnClicked(media)" [media]="media">
+      </app-media-card>
+    }
+    
+    @empty {
+      <div class="no-results">
+        <p>No media found for the selected language.</p>
+      </div>
+    }
+  </section>
+</div>

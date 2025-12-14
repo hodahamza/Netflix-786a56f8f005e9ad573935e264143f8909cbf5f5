@@ -1,0 +1,69 @@
+
+      <h1 class="text-white mb-4">Sign In</h1>
+
+      
+  <div class="mb-3">
+    <input 
+      #input
+      type="text"
+      class="form-control"
+      placeholder="Email or mobile number"
+      
+    >
+  </div>
+
+
+     <button type="submit" class="btn btn-netflix w-100 mb-3" (click)="getCode(input)" >Send Sign-In code</button>
+    
+      <div class="text-center text-secondary mb-3">
+  OR
+</div>
+
+ <button class="btn btn-gray w-100 mb-4"  routerLink="/login">Use Password</button>
+
+    <div id="ForgetPass" class="text-center mb-3">
+      <a href="#" class="text-decoration-underline">Forgot Email or Phone Number?</a>
+    </div>
+     <div class="d-flex align-items-center mb-4">
+        <input type="checkbox" class="form-check-input me-2"checked id="remember" >
+        <label for="remember" class="text-white" >Remember me</label>
+      </div>
+
+      <div class="text-secondary mb-4">
+        New to Netflix?
+        <a href="#" class="text-white">Sign up now.</a>
+      </div>
+
+      <div class="text-secondary small">
+        <p class="mb-1">
+          This page is protected by Google reCAPTCHA to ensure you're not a bot.
+        </p>
+        <a href="#" class="text-primary">Learn more.</a>
+      </div>
+
+
+
+
+
+
+
+
+
+
+
+<!-- <app-login>
+  <div first>
+   
+    <p class="msg text-center">Message and data rates may apply</p>
+
+    <button type="submit" class="btn btn-netflix w-100 mb-3">Send Sign-In code</button>
+  </div>
+
+  <div second>
+    <button class="btn btn-gray w-100 mb-4" routerLink="/login">Use Password</button>
+
+    <div id="ForgetPass" class="text-center mb-3">
+      <a href="#" class="text-decoration-underline">Forgot Email or Phone Number?</a>
+    </div>
+  </div>
+</app-login> -->

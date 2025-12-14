@@ -1,0 +1,45 @@
+<app-navbar></app-navbar>
+
+<main>
+    <a (click)="goBack()" class="back-link">
+        <i class="fa-solid fa-arrow-left"></i>
+    </a>
+
+    <div class="content-container">
+        <h1>Add a 4-digit PIN to create your Profile Lock</h1>
+        <p class="description">You'll be asked to re-enter your PIN when you select your profile on any device.</p>
+
+        <!-- رسالة الخطأ -->
+        @if (errorMessage) {
+            <div class="error-message">
+                <i class="fa-solid fa-circle-exclamation"></i>
+                {{ errorMessage }}
+            </div>
+        }
+
+        <div class="pin-container">
+            <input #pinInput type="text" class="pin-input" maxlength="1" 
+                   (input)="onInput($event, 0)" 
+                   (keydown)="onKeyDown($event, 0)">
+            
+            <input #pinInput type="text" class="pin-input" maxlength="1" 
+                   (input)="onInput($event, 1)" 
+                   (keydown)="onKeyDown($event, 1)">
+            
+            <input #pinInput type="text" class="pin-input" maxlength="1" 
+                   (input)="onInput($event, 2)" 
+                   (keydown)="onKeyDown($event, 2)">
+            
+            <input #pinInput type="text" class="pin-input" maxlength="1" 
+                   (input)="onInput($event, 3)" 
+                   (keydown)="onKeyDown($event, 3)">
+        </div>
+
+        
+
+        <p class="note">Note: a profile PIN is not required to make changes to profile settings or to delete a profile.</p>
+
+        <button class="btn-save" (click)="savePin()">Save PIN</button>
+        <button class="btn-cancel" (click)="goBack()">Cancel</button>
+    </div>
+</main>

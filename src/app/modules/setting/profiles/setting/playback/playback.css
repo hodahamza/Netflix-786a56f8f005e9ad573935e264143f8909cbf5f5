@@ -1,0 +1,256 @@
+    /* إعدادات الخطوط والأساسيات */
+    @import url('https://fonts.googleapis.com/css2?family=Helvetica+Neue:wght@300;400;500;700&display=swap');
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+      background-color: #f3f3f3;
+      color: #333;
+      line-height: 1.2;
+    }
+
+    /* --- Header --- */
+    header {
+      background-color: #000;
+      height: 70px;
+      padding: 0 4%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      color: #e50914;
+      font-size: 30px;
+      font-weight: bold;
+      text-decoration: none;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .user-menu {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+    }
+
+    .avatar-small {
+      width: 32px;
+      height: 32px;
+      border-radius: 4px;
+      background-color: #0080ff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 18px;
+    }
+
+    .caret {
+      color: #fff;
+      font-size: 12px;
+    }
+
+    /* --- Main Content --- */
+    main {
+      padding: 30px 4%;
+      background-color: #fff;
+      min-height: calc(100vh - 70px);
+      font-size: 16px;
+    }
+
+    .container {
+      max-width: 1024px;
+      margin: 0 auto;
+    }
+
+    h1 {
+      font-size: 32px;
+      font-weight: 400;
+      margin-bottom: 20px;
+      display: inline-block;
+    }
+
+    .header-avatar {
+      float: right;
+      width: 50px;
+      height: 50px;
+      background-color: #0080ff;
+      color: white;
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+    }
+
+    /* Autoplay Section */
+    .section-header {
+      font-size: 22px;
+      font-weight: 400;
+      margin-bottom: 15px;
+      clear: both;
+      /* Clear float */
+    }
+
+    .checkbox-group {
+      margin-bottom: 40px;
+      padding-bottom: 40px;
+      border-bottom: 1px solid #ccc;
+    }
+
+    .checkbox-item {
+      display: flex;
+      align-items: center;
+      margin-bottom: 15px;
+    }
+
+    /* Custom Checkbox */
+    .custom-checkbox {
+      position: relative;
+      width: 26px;
+      height: 26px;
+      margin-right: 15px;
+      border: 1px solid #b3b3b3;
+      background-color: #fff;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .custom-checkbox input {
+      opacity: 0;
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      cursor: pointer;
+    }
+
+    .custom-checkbox i {
+      display: none;
+      color: #0073e6;
+      /* Netflix Blue Check */
+      font-size: 18px;
+    }
+
+    .custom-checkbox input:checked+i {
+      display: block;
+    }
+
+    .label-text {
+      font-size: 16px;
+      color: #333;
+    }
+
+    /* Data Usage Section */
+    .radio-group {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      margin-bottom: 40px;
+    }
+
+    .radio-item {
+      display: flex;
+      align-items: flex-start;
+    }
+
+    /* Custom Radio */
+    .custom-radio {
+      position: relative;
+      width: 24px;
+      height: 24px;
+      margin-right: 15px;
+      border-radius: 50%;
+      border: 1px solid #b3b3b3;
+      flex-shrink: 0;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .custom-radio input {
+      opacity: 0;
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      cursor: pointer;
+    }
+
+    .radio-dot {
+      width: 14px;
+      height: 14px;
+      background-color: #0080ff;
+      /* Blue dot */
+      border-radius: 50%;
+      display: none;
+    }
+
+    .custom-radio input:checked~.radio-dot {
+      display: block;
+    }
+
+    .custom-radio:has(input:checked) {
+      border-color: #0080ff;
+    }
+
+    .radio-content {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .radio-label {
+      font-weight: 700;
+      font-size: 16px;
+      margin-bottom: 5px;
+      color: #333;
+    }
+
+    .radio-desc {
+      font-size: 14px;
+      color: #737373;
+    }
+
+    /* Buttons */
+    .button-group {
+      display: flex;
+      gap: 15px;
+    }
+
+    .btn {
+      padding: 12px 25px;
+      font-size: 16px;
+      font-weight: 700;
+      border: none;
+      border-radius: 2px;
+      cursor: pointer;
+      min-width: 90px;
+    }
+
+    .btn-save {
+      background-color: #0080ff;
+      color: white;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+    }
+
+    .btn-save:hover {
+      background-color: #0073e6;
+    }
+
+    .btn-cancel {
+      background-color: #e6e6e6;
+      color: #333;
+      border: 1px solid #ccc;
+    }
+
+    .btn-cancel:hover {
+      background-color: #dcdcdc;
+    }

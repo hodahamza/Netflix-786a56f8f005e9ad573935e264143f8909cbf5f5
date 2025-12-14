@@ -1,0 +1,78 @@
+<h1>Account</h1>
+<div class="sub-header"><i class="fa-solid fa-film"></i> <span>Membership Details</span></div>
+
+<div class="membership-card">
+  <div class="card-body">
+    <div class="member-badge">Member since October 2025</div>
+    <div class="plan-details">
+      <h3>{{ currentPlan()?.Data?.Name }} plan</h3>
+      <p>Next payment: {{ currentPlan()?.Data?.EndDate| date : 'medium' }}</p>
+      <div class="payment-info">
+        <i class="fa-solid fa-s"></i>
+        <span>Mobily ••• ••• •••0738</span>
+      </div>
+    </div>
+  </div>
+  <div class="card-footer">
+    <strong>Manage membership</strong>
+    <i class="fa-solid fa-chevron-right" style="color: #ccc"></i>
+  </div>
+</div>
+
+<div class="quick-links-header">Quick Links</div>
+
+<div class="links-list">
+  <div class="link-row" routerLink="/confirm-plan" [queryParams]="{ updateplan: true }">
+    <div class="link-left">
+      <i class="fa-solid fa-money-check-dollar icon"></i>
+      <span>Change plan</span>
+    </div>
+    <div class="link-right"><i class="fa-solid fa-chevron-right"></i></div>
+  </div>
+
+  <div class="link-row" routerLink="/paymet-mehtod">
+    <div class="link-left">
+      <i class="fa-regular fa-credit-card icon"></i>
+      <span>Manage payment method</span>
+    </div>
+    <div class="link-right"><i class="fa-solid fa-chevron-right"></i></div>
+  </div>
+
+  <div class="link-row" routerLink="/update-password">
+    <div class="link-left">
+      <i class="fa-solid fa-lock icon"></i>
+      <span>Update password</span>
+    </div>
+    <div class="link-right"><i class="fa-solid fa-chevron-right"></i></div>
+  </div>
+
+  <div class="link-row">
+    <div class="link-left">
+      <i class="fa-regular fa-address-card icon"></i>
+      <span>Transfer a profile</span>
+    </div>
+    <div class="link-right"><i class="fa-solid fa-chevron-right"></i></div>
+  </div>
+
+  <div class="link-row" routerLink="/profile-settings">
+    <div class="link-left">
+      <i class="fa-solid fa-gear icon"></i>
+      <div>
+        <span>Edit settings</span>
+        <div style="font-size: 12px; color: #737373; margin-top: 2px">
+          Languages, subtitles, autoplay, notifications, privacy and more
+        </div>
+      </div>
+    </div>
+    <div class="link-right"><i class="fa-solid fa-chevron-right"></i></div>
+  </div>
+</div>
+
+<div class="profiles-section" routerLink="/settings/profiles">
+  <div style="font-weight: bold">Manage profiles</div>
+  <div style="display: flex; align-items: center; gap: 10px">
+    <i class="fa-solid fa-chevron-right" style="color: #ccc"></i>
+  </div>
+</div>
+
+<div style="height: 50px"></div>

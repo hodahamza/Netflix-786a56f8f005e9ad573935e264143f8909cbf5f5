@@ -1,0 +1,157 @@
+<app-navbar />
+<main>
+  <h1 class="d-flex gap-3 align-items-center">
+    <a routerLink="/settings/profiles" class="back-link"> 
+      <i class="fa-solid fa-arrow-left"></i> 
+    </a>
+    Manage profile and preferences
+  </h1>
+
+  <!-- Top Group: User Info & Profile Lock -->
+  <div class="card-group">
+    <a class="settings-item">
+      <div class="item-icon-container">
+        <div class="profile-avatar-large">
+          <img class="w-100" [src]="profileImage()" alt="" />
+        </div>
+      </div>
+      <div class="item-content">
+        <span class="item-title">{{selectedProfile()?.ProfileName}}</span>
+      </div>
+    </a>
+
+    <a class="settings-item">
+      <div class="item-icon-container">
+        <i class="fa-solid fa-lock icon-symbol"></i>
+      </div>
+      <div class="item-content" (click)="onProfileClick()">
+        <span class="item-title">Profile Lock</span>
+        @if (selectedProfile()?.IsLocked) {
+          <span class="text-danger">on</span>
+        } @else {
+          <span class="item-desc">Require a PIN to access this profile</span>
+        }
+      </div>
+      <div class="chevron"><i class="fa-solid fa-chevron-right"></i></div>
+    </a>
+  </div>
+
+  <!-- Preferences Section -->
+  <div class="section-header">Preferences</div>
+
+  <div class="card-group">
+    <a routerLink="/languages" class="settings-item">
+      <div class="item-icon-container">
+        <i class="fa-solid fa-language icon-symbol"></i>
+      </div>
+      <div class="item-content">
+        <span class="item-title">Languages</span>
+        <span class="item-desc">English, Dansk, العربية</span>
+      </div>
+      <div class="chevron"><i class="fa-solid fa-chevron-right"></i></div>
+    </a>
+
+    <a class="settings-item" routerLink="/subtitle">
+      <div class="item-icon-container">
+        <i class="fa-regular fa-comment-dots icon-symbol"></i>
+      </div>
+      <div class="item-content">
+        <span class="item-title">Subtitle appearance</span>
+        <span class="item-desc">Customize the way subtitles appear</span>
+      </div>
+      <div class="chevron"><i class="fa-solid fa-chevron-right"></i></div>
+    </a>
+
+    <a routerLink="/playback" class="settings-item">
+      <div class="item-icon-container">
+        <i class="fa-solid fa-circle-play icon-symbol"></i>
+      </div>
+      <div class="item-content">
+        <span class="item-title">Playback settings</span>
+        <span class="item-desc">Set autoplay and audio, video quality</span>
+      </div>
+      <div class="chevron"><i class="fa-solid fa-chevron-right"></i></div>
+    </a>
+
+    <a routerLink="/notification-setting" class="settings-item">
+      <div class="item-icon-container">
+        <i class="fa-regular fa-bell icon-symbol"></i>
+      </div>
+      <div class="item-content">
+        <span class="item-title">Notification settings</span>
+        <span class="item-desc">Manage notifications for email, text, push</span>
+      </div>
+      <div class="chevron"><i class="fa-solid fa-chevron-right"></i></div>
+    </a>
+
+    <a routerLink="/viewing-activity" class="settings-item">
+      <div class="item-icon-container">
+        <i class="fa-solid fa-clock-rotate-left icon-symbol"></i>
+      </div>
+      <div class="item-content">
+        <span class="item-title">Viewing activity</span>
+        <span class="item-desc">Manage viewing history and ratings</span>
+      </div>
+      <div class="chevron"><i class="fa-solid fa-chevron-right"></i></div>
+    </a>
+
+    <a routerLink="/privacy-setting" class="settings-item">
+      <div class="item-icon-container">
+        <i class="fa-solid fa-shield-halved icon-symbol"></i>
+      </div>
+      <div class="item-content">
+        <span class="item-title">Privacy and data settings</span>
+        <span class="item-desc">Manage usage of personal info</span>
+      </div>
+      <div class="chevron"><i class="fa-solid fa-chevron-right"></i></div>
+    </a>
+  </div>
+
+  <!-- Delete Profile Button -->
+  <div class="delete-section" (click)="onDeleteBtnClicked()">
+    @if (isPremium()) {
+      <button class="delete-btn text-danger" [disabled]="isPremium()">
+        <i class="fa-regular fa-trash-can text-danger"></i> Delete Profile
+      </button>
+      <span class="delete-note text-secondary">The primary profile cannot be deleted.</span>
+    } @else {
+      <button class="delete-btn text-danger">
+        <i class="fa-regular fa-trash-can"></i> Delete Profile
+      </button>
+    }
+  </div>
+</main>
+
+<!-- Delete Profile Modal -->
+@if (showDeleteModal()) {
+  <div class="modal-overlay" (click)="closeDeleteModal()">
+    <div class="modal-container" (click)="$event.stopPropagation()">
+      <button class="close-btn" (click)="closeDeleteModal()">
+        <i class="fa-solid fa-times"></i>
+      </button>
+
+      <h2 class="modal-title">Delete Profile?</h2>
+
+      <div class="profile-display">
+        <div class="profile-avatar-modal">
+          <img [src]="profileImage()" alt="" />
+        </div>
+        <div class="profile-name">{{selectedProfile()?.ProfileName}}</div>
+      </div>
+
+      <p class="modal-text">
+        This profile's history - including My List, ratings and activity - will be gone
+        forever, and you won't be able to access it again.
+      </p>
+
+      <div class="modal-actions">
+        <button class="action-btn delete-confirm" (click)="confirmDelete()">
+          Delete Profile
+        </button>
+        <button class="action-btn cancel-btn" (click)="closeDeleteModal()">
+          Cancel
+        </button>
+      </div>
+    </div>
+  </div>
+}

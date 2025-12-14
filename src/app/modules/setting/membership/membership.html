@@ -1,0 +1,107 @@
+<div class="layout-container">
+  <!-- Main Content -->
+  <main id="main" role="main">
+    <div class="content-wrapper">
+      <h1 class="page-title">Membership</h1>
+
+      <!-- Plan Details Section -->
+      <section>
+        <h2 class="section-title">Plan Details</h2>
+        <div class="card">
+          <div class="plan-card-content">
+            <h3 class="card-heading">{{ currentPlan.Data?.Name }} plan</h3>
+            <!-- <p class="card-desc">4K video resolution with spatial audio, ad-free watching and more.</p> -->
+
+            <button
+              class="action-row"
+              routerLink="/confirm-plan"
+              [queryParams]="{ updateplan: true }"
+            >
+              <span>Change plan</span>
+              <!-- Icon: Chevron Right -->
+              <i class="fa-solid fa-chevron-right"></i>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Payment Info Section -->
+      <section>
+        <h2 class="section-title">Payment Info</h2>
+        <div class="card">
+          <div style="margin-bottom: 1.5rem">
+            <h3 class="card-heading">Next payment</h3>
+            <p class="payment-date">{{ currentPlan.Data?.EndDate | date : 'fullDate' }}</p>
+            <div class="payment-method">
+              <!-- Icon: Credit Card Brand (Visa/Generic) -->
+              <i class="fa-brands fa-cc-visa"></i>
+              <span>Mobily ••• ••• ••0738</span>
+            </div>
+          </div>
+
+          <button class="action-row border-top" routerLink="/paymet-mehtod">
+            <span>Manage payment method</span>
+            <i class="fa-solid fa-chevron-right"></i>
+          </button>
+
+          <button class="action-row border-top" routerLink="/payment-history">
+            <span>View payment history</span>
+            <i class="fa-solid fa-chevron-right"></i>
+          </button>
+        </div>
+      </section>
+
+      <!-- Cancel Membership -->
+      <div class="card">
+        <button class="cancel-btn">Cancel Membership</button>
+      </div>
+    </div>
+  </main>
+</div>
+
+<!-- AI Chat Components -->
+<!-- Floating Button -->
+<div class="ai-fab" #aiFab title="Netflix Help" (click)="openChat()">
+  <i class="fa-solid fa-headset"></i>
+</div>
+
+<!-- Chat Window -->
+<div class="ai-chat-window" #aiChatWindow>
+  <div class="chat-header">
+    <h3><i class="fa-solid fa-robot"></i> Netflix AI Support</h3>
+    <button class="chat-close" (click)="closeChat()">
+      <i class="fa-solid fa-times"></i>
+    </button>
+  </div>
+
+  <!-- Messages Area -->
+  <div class="chat-messages" #chatMessages>
+    <div class="message bot">
+      Hello! I'm your Netflix AI assistant. How can I help you with your membership today?
+    </div>
+    <div *ngFor="let msg of messages" class="message" [ngClass]="msg.type">
+      <ng-container *ngIf="msg.type !== 'loading'; else loadingTpl">{{ msg.text }}</ng-container>
+      <ng-template #loadingTpl>
+        <div class="loading-dots">
+          <div class="dot"></div>
+          <div class="dot"></div>
+          <div class="dot"></div>
+        </div>
+      </ng-template>
+    </div>
+  </div>
+
+  <!-- Input Area -->
+  <div class="chat-input-area">
+    <input
+      type="text"
+      #chatInput
+      class="chat-input"
+      placeholder="Type a message..."
+      (keydown.enter)="sendMessage()"
+    />
+    <button class="send-btn" (click)="sendMessage()">
+      <i class="fa-solid fa-paper-plane"></i>
+    </button>
+  </div>
+</div>

@@ -1,0 +1,318 @@
+<div class="movies-page">
+  <!-- Enhanced Page Header with Stats -->
+  <div class="page-header">
+    <div class="header-content">
+      <div class="header-title-section">
+        <h1 class="page-title">Movies</h1>
+        <p class="page-subtitle">Manage your movie catalog and featured content</p>
+      </div>
+      <div class="header-stats">
+        <div class="stat-card">
+          <span class="stat-label">Total Movies</span>
+          <span class="stat-value">{{ movies.length }}</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Featured</span>
+          <span class="stat-value">{{ getFeaturedCount() }}</span>
+        </div>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button class="btn-secondary" (click)="loadMovies()">
+        <svg
+          width="16"
+          height="16"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+        >
+          <polyline points="23 4 23 10 17 10"></polyline>
+          <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+        </svg>
+        Refresh
+      </button>
+      <button class="btn-primary" (click)="addMovie()">
+        <svg
+          width="16"
+          height="16"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+        >
+          <line x1="12" y1="5" x2="12" y2="19"></line>
+          <line x1="5" y1="12" x2="19" y2="12"></line>
+        </svg>
+        Add Movie
+      </button>
+    </div>
+  </div>
+
+  <!-- Filters Section -->
+  <div class="filters-section">
+    <div class="filters-left">
+      <div class="filter-group">
+        <button
+          class="filter-btn"
+          [class.active]="selectedFeature === 'all'"
+          (click)="getAllMovies()"
+        >
+          <span>All Movies</span>
+          <span class="filter-count">{{ movies.length }}</span>
+        </button>
+        <button
+          class="filter-btn"
+          [class.active]="selectedFeature === 'feature'"
+          (click)="getFeaturedMovies()"
+        >
+          <span>Featured</span>
+          <span class="filter-count">{{ getFeaturedCount() }}</span>
+        </button>
+      </div>
+    </div>
+    <div class="filters-right">
+      <div class="view-toggle">
+        <!-- <button class="view-btn active" title="Grid view">
+          <svg
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <rect x="3" y="3" width="7" height="7"></rect>
+            <rect x="14" y="3" width="7" height="7"></rect>
+            <rect x="14" y="14" width="7" height="7"></rect>
+            <rect x="3" y="14" width="7" height="7"></rect>
+          </svg>
+        </button>
+        <button class="view-btn" title="List view">
+          <svg
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <line x1="8" y1="6" x2="21" y2="6"></line>
+            <line x1="8" y1="12" x2="21" y2="12"></line>
+            <line x1="8" y1="18" x2="21" y2="18"></line>
+            <line x1="3" y1="6" x2="3.01" y2="6"></line>
+            <line x1="3" y1="12" x2="3.01" y2="12"></line>
+            <line x1="3" y1="18" x2="3.01" y2="18"></line>
+          </svg>
+        </button> -->
+      </div>
+      <select class="sort-select" (change)="sortMovies($event)">
+        <option value="recent">Sort by: Recently Added</option>
+        <option value="az">Sort by: Title A-Z</option>
+        <option value="za">Sort by: Title Z-A</option>
+        <option value="year_new">Sort by: Year (Newest)</option>
+        <option value="year_old">Sort by: Year (Oldest)</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- Loading State -->
+  <div *ngIf="loading" class="loading-state">
+    <div class="loading-spinner">
+      <div class="spinner"></div>
+    </div>
+    <p class="loading-text">Loading movies...</p>
+  </div>
+
+  <!-- Error State -->
+  <div *ngIf="error && !loading" class="error-state">
+    <div class="error-icon">
+      <svg
+        width="48"
+        height="48"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+      >
+        <circle cx="12" cy="12" r="10"></circle>
+        <line x1="12" y1="8" x2="12" y2="12"></line>
+        <line x1="12" y1="16" x2="12.01" y2="16"></line>
+      </svg>
+    </div>
+    <h3 class="error-title">Failed to Load Movies</h3>
+    <p class="error-message">{{ error }}</p>
+    <button class="btn-primary" (click)="loadMovies()">
+      <svg
+        width="16"
+        height="16"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+      >
+        <polyline points="23 4 23 10 17 10"></polyline>
+        <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+      </svg>
+      Try Again
+    </button>
+  </div>
+
+  <!-- Movies Grid -->
+  <div *ngIf="!loading && !error" class="movies-grid">
+    <div class="movie-card" *ngFor="let movie of displayMovies">
+      <div class="card-image-container">
+        <img
+          class="card-image"
+          [src]="movie.PosterUrl || 'assets/placeholder.jpg'"
+          [alt]="movie.Title"
+          loading="lazy"
+        />
+        <div class="card-overlay">
+          <div class="card-overlay-content d-flex gap-2">
+            <button
+              class="overlay-btn overlay-btn-primary"
+              (click)="editMovie(movie.Id)"
+              title="Edit Movie"
+            >
+              <svg
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+                <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+              </svg>
+            </button>
+            <button
+              class="overlay-btn overlay-btn-danger"
+              (click)="deleteMovie(movie.Id)"
+              title="Delete Movie"
+            >
+              <svg
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <polyline points="3 6 5 6 21 6"></polyline>
+                <path
+                  d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"
+                ></path>
+              </svg>
+            </button>
+          </div>
+        </div>
+        <div class="card-badges">
+          <span class="badge badge-featured" *ngIf="movie.IsFeatured">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
+              <polygon
+                points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"
+              ></polygon>
+            </svg>
+            Featured
+          </span>
+        </div>
+      </div>
+
+      <div class="card-content">
+        <div class="card-header">
+          <h3 class="card-title" [title]="movie.Title">{{ movie.Title }}</h3>
+          <span class="card-year">{{ movie.ReleaseYear }}</span>
+        </div>
+
+        <p class="card-description" *ngIf="movie.Description">
+          {{
+            movie.Description.length > 120
+              ? (movie.Description | slice : 0 : 120) + '...'
+              : movie.Description
+          }}
+        </p>
+
+        <div class="card-meta">
+          <div class="meta-item">
+            <svg
+              width="14"
+              height="14"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <circle cx="12" cy="12" r="10"></circle>
+              <polyline points="12 6 12 12 16 14"></polyline>
+            </svg>
+            <span>{{ movie.DurationMinutes }} min</span>
+          </div>
+          <div class="meta-item" *ngIf="movie.Language">
+            <svg
+              width="14"
+              height="14"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="2" y1="12" x2="22" y2="12"></line>
+              <path
+                d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"
+              ></path>
+            </svg>
+            <span>{{ movie.Language }}</span>
+          </div>
+        </div>
+
+        <div
+          class="card-genres d-flex gap-1"
+          *ngIf="movie.GenresNames && movie.GenresNames.length > 0"
+        >
+          <span class="genre-pill" *ngFor="let genre of movie.GenresNames.slice(0, 3)">
+            {{ genre.Name }}
+          </span>
+          <span class="genre-pill genre-pill-more" *ngIf="movie.GenresNames.length > 3">
+            +{{ movie.GenresNames.length - 3 }}
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Empty State -->
+  <div *ngIf="!loading && !error && movies.length === 0" class="empty-state">
+    <div class="empty-illustration">
+      <svg
+        width="120"
+        height="120"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1"
+      >
+        <rect x="2" y="7" width="20" height="15" rx="2" ry="2"></rect>
+        <polyline points="17 2 12 7 7 2"></polyline>
+      </svg>
+    </div>
+    <h2 class="empty-title">No Movies Yet</h2>
+    <p class="empty-description">Start building your movie catalog by adding your first movie.</p>
+    <button class="btn-primary btn-lg" (click)="addMovie()">
+      <svg
+        width="20"
+        height="20"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+      >
+        <line x1="12" y1="5" x2="12" y2="19"></line>
+        <line x1="5" y1="12" x2="19" y2="12"></line>
+      </svg>
+      Add Your First Movie
+    </button>
+  </div>
+</div>

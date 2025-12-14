@@ -1,0 +1,125 @@
+        /* CSS Reset & Variables */
+        :root {
+            --bg-color: #ffffff;
+            --text-dark: #333333;
+            --text-light: #737373;
+            --border-color: #e6e6e6;
+            --netflix-red: #e50914;
+            --link-blue: #0073e6;
+            --font-main: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+
+
+        /* Navbar */
+        .navbar {
+            background: #fff;
+            padding: 0 4%;
+            height: 70px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid var(--border-color);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            color: var(--netflix-red);
+            font-size: 24px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .user-nav img {
+            width: 32px;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        /* Main Layout */
+        .setting-container {
+            margin: 0 auto;
+            padding: 20px;
+            display: flex;
+            gap: 20px;
+            background-color: #fff; /* محتوى الصفحة أبيض */
+            min-height: 100vh;
+             font-family: var(--font-main);
+            color: var(--text-dark);
+        }
+
+        /* Sidebar */
+        .sidebar {
+            flex-shrink: 0;
+            padding-top: 10px;
+            padding-left: 200px;
+            padding-right: 100px;
+        }
+
+        .back-link {
+            display: flex;
+            align-items: center;
+            color: var(--text-light);
+            text-decoration: none;
+            font-size: 14px;
+            margin-bottom: 20px;
+            font-weight: 500;
+        }
+        .back-link i { margin-right: 8px; }
+
+        .sidebar-menu {
+            list-style: none;
+        }
+
+        .sidebar-item {
+            display: flex;
+            align-items: center;
+            padding: 15px 10px;
+            color: var(--text-light);
+            text-decoration: none;
+            font-size: 15px;
+            border-left: 3px solid transparent; /* للحدود الجانبية عند التفعيل */
+        }
+
+        .sidebar-item i {
+            width: 25px;
+            margin-right: 10px;
+            font-size: 18px;
+        }
+
+        .sidebar-item.active {
+            color: var(--text-dark);
+            font-weight: bold;
+            border-left-color: var(--text-dark); /* الخط الأسود الصغير */
+        }
+
+        .sidebar-item:hover {
+            color: var(--text-dark);
+        }
+
+        /* Main Content */
+        .main-content {
+            flex-grow: 1;
+            padding: 100px;
+            padding-top: 10px;
+        }
+
+       @media (max-width: 768px) {
+            .setting-container {
+                flex-direction: column;
+            }
+            .sidebar {
+                width: 100%;
+                border-bottom: 1px solid var(--border-color);
+                padding-bottom: 10px;
+            }
+        }
